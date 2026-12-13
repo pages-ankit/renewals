@@ -160,6 +160,77 @@
     </div>
   </div>
 
+  
+  <!-- Fee Structure Image Viewer Modal (fee.jpg) -->
+  <div id="fee-modal" class="hidden fixed inset-0 z-50 flex flex-col bg-black/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="fee-modal-title">
+    <!-- Top Bar with Prominent Back Button & Zoom Controls -->
+    <div class="bg-[#262626] border-b border-neutral-800 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0 shadow-lg">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="fee-modal-back" type="button" class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] shadow-sm transition active:scale-[0.98] shrink-0">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Back to Directory</span>
+        </button>
+        <div class="min-w-0 hidden sm:block">
+          <h3 id="fee-modal-title" class="text-sm font-extrabold text-[#FFFDD0] truncate">Course Fee Chart (fee.jpg)</h3>
+          <p id="fee-modal-status" class="text-[11px] text-neutral-400 truncate">Ready</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="fee-zoom-out" type="button" title="Zoom Out" aria-label="Zoom Out" class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl bg-[#191919] hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-sm font-bold transition">
+          &minus;
+        </button>
+        <button id="fee-zoom-reset" type="button" title="Reset Zoom (Fit Width)" class="min-h-[40px] px-2.5 inline-flex items-center justify-center rounded-xl bg-[#191919] hover:bg-neutral-800 text-[#FFFDD0] border border-neutral-700 text-xs font-bold transition">
+          100%
+        </button>
+        <button id="fee-zoom-in" type="button" title="Zoom In" aria-label="Zoom In" class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl bg-[#191919] hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-sm font-bold transition">
+          +
+        </button>
+        <button id="fee-refresh-btn" type="button" title="Re-fetch fee.jpg from repository" aria-label="Refresh Fee Chart" class="min-h-[40px] px-2.5 inline-flex items-center justify-center gap-1 rounded-xl bg-[#191919] hover:bg-neutral-800 text-sky-300 border border-neutral-700 text-xs font-semibold transition">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden md:inline">Refresh</span>
+        </button>
+        <button id="fee-modal-close" type="button" aria-label="Close Fee Chart" class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl bg-[#191919] text-neutral-400 hover:text-white border border-neutral-700 transition">
+          <span class="text-lg font-bold leading-none">&times;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Image Viewport -->
+    <div id="fee-viewport" class="flex-1 overflow-auto p-3 sm:p-6 flex items-start justify-center">
+      <!-- Loading State -->
+      <div id="fee-loading" class="hidden my-auto flex flex-col items-center gap-3 text-center p-6">
+        <div class="w-8 h-8 rounded-full border-2 border-[#FFFDD0] border-t-transparent animate-spin"></div>
+        <p class="text-sm font-semibold text-[#FFFDD0]">Fetching fee.jpg from repository...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="fee-error" class="hidden my-auto max-w-md bg-[#262626] border border-rose-500/40 rounded-2xl p-5 text-center space-y-3">
+        <h4 class="text-sm sm:text-base font-extrabold text-rose-300">Could not load fee.jpg</h4>
+        <p id="fee-error-msg" class="text-xs text-neutral-300 leading-relaxed">
+          Make sure you have uploaded the image named <code class="text-[#FFFDD0]">fee.jpg</code> to the root folder of your GitHub repository.
+        </p>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button id="fee-error-retry" type="button" class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 hover:bg-sky-500/30 transition">
+            Try Again
+          </button>
+          <button id="fee-error-back" type="button" class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-extrabold bg-[#FFFDD0] text-[#1e1e1e] hover:bg-[#f6f3b4] transition">
+            Back to Directory
+          </button>
+        </div>
+      </div>
+
+      <!-- Loaded Image -->
+      <div id="fee-image-wrapper" class="hidden transition-all duration-150 origin-top" style="width: 100%; max-width: 920px;">
+        <img id="fee-image" src="" alt="Allen Course Fee Structure (fee.jpg)" class="w-full h-auto rounded-xl border border-neutral-700 shadow-2xl select-none" />
+      </div>
+    </div>
+  </div>
+
   <!-- Sticky Top Header -->
   <header class="sticky top-0 z-30 bg-[#1e1e1e]/95 backdrop-blur-md border-b border-neutral-800 shadow-lg shadow-black/25">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-3.5 space-y-2.5">
@@ -185,7 +256,13 @@
           </h1>
         </div>
 
-        <div class="grid grid-cols-3 sm:flex items-center gap-2 shrink-0">
+        <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
+          <button id="btn-fee-chart" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 transition active:scale-[0.98]">
+            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span class="truncate">Fee Chart</span>
+          </button>
           <button id="btn-gh-sync" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#262626] hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition active:scale-[0.98]">
             <span id="gh-sync-dot" class="w-2 h-2 rounded-full bg-neutral-500 shrink-0"></span>
             <span id="gh-sync-label" class="truncate">GitHub Sync</span>
@@ -772,6 +849,7 @@
         localStorage.setItem(WA_TEMPLATE_KEY, state.waTemplate);
         localStorage.setItem(UPDATED_AT_KEY, state.updatedAt);
       } catch (e) {}
+
 
       updateAdmissionSummaryBadge();
       renderGlobalWaPresets();
@@ -2465,6 +2543,137 @@
       renderGlobalWaPresets();
       renderFilterChips();
       renderCards();
+
+
+      // Fee Chart (fee.jpg) Fetch & Viewer Logic
+      let feeObjectUrl = null;
+      let feeZoomPct = 100;
+
+      function applyFeeZoom() {
+        const wrapper = document.getElementById("fee-image-wrapper");
+        const resetBtn = document.getElementById("fee-zoom-reset");
+        if (!wrapper || !resetBtn) return;
+        resetBtn.textContent = `${feeZoomPct}%`;
+        if (feeZoomPct === 100) {
+          wrapper.style.width = "100%";
+          wrapper.style.maxWidth = "920px";
+        } else {
+          wrapper.style.maxWidth = "none";
+          wrapper.style.width = `${feeZoomPct}%`;
+        }
+      }
+
+      async function loadFeeImage(forceRefresh = false) {
+        const loadingEl = document.getElementById("fee-loading");
+        const errorEl = document.getElementById("fee-error");
+        const errorMsgEl = document.getElementById("fee-error-msg");
+        const wrapperEl = document.getElementById("fee-image-wrapper");
+        const imgEl = document.getElementById("fee-image");
+        const statusEl = document.getElementById("fee-modal-status");
+
+        if (feeObjectUrl && !forceRefresh && imgEl.getAttribute("src")) {
+          loadingEl.classList.add("hidden");
+          errorEl.classList.add("hidden");
+          wrapperEl.classList.remove("hidden");
+          return;
+        }
+
+        loadingEl.classList.remove("hidden");
+        errorEl.classList.add("hidden");
+        wrapperEl.classList.add("hidden");
+        if (statusEl) statusEl.textContent = "Fetching fee.jpg...";
+
+        try {
+          let blob = null;
+          let sourceLabel = "";
+
+          // 1. Try GitHub API first if configured (supports both Private & Public repos + local file://)
+          if (isGhConfigured()) {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/fee.jpg?ref=${encodeURIComponent(ghConfig.branch || "main")}&_t=${Date.now()}`;
+            const res = await fetch(apiUrl, {
+              headers: {
+                "Authorization": `Bearer ${ghConfig.token}`,
+                "Accept": "application/vnd.github.raw+json"
+              }
+            });
+            if (res.ok) {
+              blob = await res.blob();
+              sourceLabel = `Loaded from ${ghConfig.owner}/${ghConfig.repo}`;
+            }
+          }
+
+          // 2. Fallback to relative ./fee.jpg (for GitHub Pages or same-folder local file)
+          if (!blob && window.location.protocol !== "file:") {
+            const relRes = await fetch(`./fee.jpg?_t=${Date.now()}`);
+            if (relRes.ok) {
+              blob = await relRes.blob();
+              sourceLabel = "Loaded from hosted repository";
+            }
+          }
+
+          if (!blob) {
+            throw new Error("File 'fee.jpg' was not found in the repository root.");
+          }
+
+          if (feeObjectUrl) {
+            URL.revokeObjectURL(feeObjectUrl);
+          }
+          feeObjectUrl = URL.createObjectURL(blob);
+          imgEl.src = feeObjectUrl;
+          feeZoomPct = 100;
+          applyFeeZoom();
+
+          loadingEl.classList.add("hidden");
+          wrapperEl.classList.remove("hidden");
+          if (statusEl) statusEl.textContent = sourceLabel;
+        } catch (err) {
+          loadingEl.classList.add("hidden");
+          errorEl.classList.remove("hidden");
+          if (errorMsgEl) {
+            errorMsgEl.textContent = `${err.message} Upload 'fee.jpg' to your repository root and tap Try Again.`;
+          }
+          if (statusEl) statusEl.textContent = "fee.jpg not found";
+        }
+      }
+
+      function openFeeModal() {
+        document.getElementById("fee-modal").classList.remove("hidden");
+        loadFeeImage(false);
+      }
+
+      function closeFeeModal() {
+        document.getElementById("fee-modal").classList.add("hidden");
+      }
+
+      document.getElementById("btn-fee-chart").addEventListener("click", openFeeModal);
+      document.getElementById("fee-modal-back").addEventListener("click", closeFeeModal);
+      document.getElementById("fee-modal-close").addEventListener("click", closeFeeModal);
+      document.getElementById("fee-error-back").addEventListener("click", closeFeeModal);
+      document.getElementById("fee-error-retry").addEventListener("click", () => loadFeeImage(true));
+      document.getElementById("fee-refresh-btn").addEventListener("click", () => loadFeeImage(true));
+
+      document.getElementById("fee-zoom-in").addEventListener("click", () => {
+        feeZoomPct = Math.min(250, feeZoomPct + 25);
+        applyFeeZoom();
+      });
+      document.getElementById("fee-zoom-out").addEventListener("click", () => {
+        feeZoomPct = Math.max(50, feeZoomPct - 25);
+        applyFeeZoom();
+      });
+      document.getElementById("fee-zoom-reset").addEventListener("click", () => {
+        feeZoomPct = 100;
+        applyFeeZoom();
+      });
+
+      document.getElementById("fee-viewport").addEventListener("click", (e) => {
+        if (e.target.id === "fee-viewport") closeFeeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !document.getElementById("fee-modal").classList.contains("hidden")) {
+          closeFeeModal();
+        }
+      });
 
       if (isGhConfigured()) {
         pullFromGitHub({ force: false, silent: true });
