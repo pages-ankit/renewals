@@ -478,7 +478,7 @@
 
     // Latest CSV snapshot baked in as default seed data
     const INITIAL_SEED_DATA = {
-  "updatedAt": "2026-12-13T18:30:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
   "notes": {
     "2460334514": "Asked Deepak sir to call. • Follow-up • Parent Spoken. Father will come on Sunday 13th Dec. 5%ASAT",
     "2460277107": "WA Sent. 15% scholarship. Min 124000 • Called",
@@ -648,7 +648,14 @@
         if (savedAdmission) state.admissionDone = JSON.parse(savedAdmission);
         const savedPriority = localStorage.getItem(FOLLOWUP_PRIORITY_KEY);
         if (savedPriority) state.followupPriority = JSON.parse(savedPriority);
-        if (savedUpdatedAt) state.updatedAt = savedUpdatedAt;
+        if (savedUpdatedAt) {
+          if (new Date(savedUpdatedAt).getTime() > Date.now() + 60000) {
+            state.updatedAt = INITIAL_SEED_DATA.updatedAt;
+            localStorage.setItem(UPDATED_AT_KEY, state.updatedAt);
+          } else {
+            state.updatedAt = savedUpdatedAt;
+          }
+        }
       } else {
         // First load or older local snapshot: seed localStorage with latest embedded CSV data
         localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(state.notes));
