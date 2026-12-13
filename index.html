@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Nurture Mentees 2026-27 Directory (44 Students)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#1e1e1e',
+            surface: '#262626',
+            surfaceAlt: '#191919',
+            cream: '#FFFDD0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media screen and (max-width: 640px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#1e1e1e] text-[#f5f5f0] font-sans antialiased selection:bg-[#FFFDD0]/25 selection:text-[#FFFDD0] min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+
+  <!-- Custom WhatsApp Message Modal -->
+  <div id="wa-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <div class="w-full sm:max-w-lg bg-[#262626] border border-neutral-700 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 py-3.5 border-b border-neutral-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="wa-modal-title" class="text-sm sm:text-base font-extrabold text-[#FFFDD0] truncate">Custom WhatsApp Message</h3>
+          <p id="wa-modal-subtitle" class="text-xs text-neutral-400 truncate"></p>
+        </div>
+        <button id="wa-modal-close" type="button" aria-label="Close modal" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl bg-[#191919] text-neutral-400 hover:text-white border border-neutral-700">
+          <span class="text-lg font-bold leading-none">&times;</span>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3">
+        <div>
+          <span class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1.5">Quick Presets</span>
+          <div id="wa-modal-presets" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <label for="wa-modal-text" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1.5">Message</label>
+          <textarea
+            id="wa-modal-text"
+            rows="4"
+            placeholder="Type your custom WhatsApp message..."
+            class="w-full px-3 py-2.5 rounded-xl bg-[#191919] border border-neutral-700 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button id="wa-modal-copy" type="button" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold bg-[#191919] hover:bg-neutral-800 text-[#FFFDD0] border border-neutral-700 transition">
+            Copy Message
+          </button>
+          <a id="wa-modal-send" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-[#0f1f14] shadow-sm transition">
+            <span>Send on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- GitHub Auto-Sync Settings Modal -->
+  <div id="gh-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="gh-modal-title">
+    <div class="w-full sm:max-w-lg bg-[#262626] border border-neutral-700 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-4 py-3.5 border-b border-neutral-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="gh-modal-title" class="text-sm sm:text-base font-extrabold text-[#FFFDD0] truncate">GitHub Auto-Sync</h3>
+          <p id="gh-modal-status-line" class="text-xs text-neutral-400 truncate">Sync changes automatically across phone &amp; computer</p>
+        </div>
+        <button id="gh-modal-close" type="button" aria-label="Close GitHub Sync modal" class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl bg-[#191919] text-neutral-400 hover:text-white border border-neutral-700">
+          <span class="text-lg font-bold leading-none">&times;</span>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3 overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="gh-owner" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">GitHub Username</label>
+            <input id="gh-owner" type="text" placeholder="e.g. ankitchouhan" autocomplete="off" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#191919] border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0]" />
+          </div>
+          <div>
+            <label for="gh-repo" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">Repository Name</label>
+            <input id="gh-repo" type="text" placeholder="e.g. nurture-mentees" autocomplete="off" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#191919] border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="gh-branch" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">Branch</label>
+            <input id="gh-branch" type="text" value="main" placeholder="main" autocomplete="off" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#191919] border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0]" />
+          </div>
+          <div>
+            <label for="gh-path" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">Data File Path</label>
+            <input id="gh-path" type="text" value="mentees-data.json" placeholder="mentees-data.json" autocomplete="off" class="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#191919] border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="gh-token" class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider block mb-1">Personal Access Token (Fine-grained PAT)</label>
+          <div class="relative">
+            <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" class="w-full min-h-[42px] pl-3 pr-16 py-2 rounded-xl bg-[#191919] border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0]" />
+            <button id="gh-toggle-token" type="button" class="absolute inset-y-0 right-1.5 my-1 px-2.5 rounded-lg text-[11px] font-semibold text-neutral-400 hover:text-white bg-[#262626]">Show</button>
+          </div>
+          <p class="text-[11px] text-neutral-400 mt-1.5 leading-relaxed">
+            Stored <strong>only</strong> in this browser's local storage. Create a Fine-Grained Token on GitHub with <strong>Contents: Read and write</strong> access to this repository.
+          </p>
+        </div>
+
+        <div id="gh-last-sync-box" class="hidden px-3 py-2 rounded-xl bg-[#191919] border border-neutral-800 text-[11px] text-neutral-300"></div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
+            <button id="gh-btn-pull" type="button" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition">
+              Pull Now
+            </button>
+            <button id="gh-btn-push" type="button" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition">
+              Push Now
+            </button>
+          </div>
+
+          <div class="col-span-2 sm:col-span-1 flex items-center justify-end gap-2">
+            <button id="gh-btn-disconnect" type="button" class="min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition">
+              Disconnect
+            </button>
+            <button id="gh-btn-save" type="button" class="min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] shadow-sm transition">
+              Save &amp; Sync
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-[#1e1e1e]/95 backdrop-blur-md border-b border-neutral-800 shadow-lg shadow-black/25">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-3.5 space-y-2.5">
+      <!-- Title, Badges & Action Buttons -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#FFFDD0]/15 text-[#FFFDD0] border border-[#FFFDD0]/30">
+              Nurture Mentees 2026-27
+            </span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+              Mentor: PAC SIR
+            </span>
+            <span id="showing-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-[#262626] text-[#FFFDD0] border border-[#FFFDD0]/30">
+              Showing 44 of 44
+            </span>
+            <span id="admission-summary-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Admission: 0/44
+            </span>
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-[#FFFDD0] truncate">
+            Nurture Mentee Contact &amp; Astra Directory
+          </h1>
+        </div>
+
+        <div class="grid grid-cols-3 sm:flex items-center gap-2 shrink-0">
+          <button id="btn-gh-sync" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#262626] hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition active:scale-[0.98]">
+            <span id="gh-sync-dot" class="w-2 h-2 rounded-full bg-neutral-500 shrink-0"></span>
+            <span id="gh-sync-label" class="truncate">GitHub Sync</span>
+          </button>
+          <button id="btn-copy-summary" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#262626] hover:bg-neutral-700 text-[#FFFDD0] border border-neutral-700 transition active:scale-[0.98]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copy Summary</span>
+          </button>
+
+          <button id="btn-export-csv" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] shadow-sm transition active:scale-[0.98]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Input + Sort Selector -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+            <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search name, Father's name, Form No., mobile, or note..."
+            class="w-full min-h-[44px] pl-10 pr-11 py-2 bg-[#191919] border border-neutral-700/80 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0] transition"
+          />
+          <button id="clear-search-btn" type="button" aria-label="Clear search" class="hidden absolute inset-y-0 right-0 w-11 flex items-center justify-center text-neutral-400 hover:text-white">
+            <span class="text-lg font-bold leading-none">&times;</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="sort-select" class="text-xs font-medium text-neutral-400 whitespace-nowrap">Sort:</label>
+          <select id="sort-select" class="flex-1 sm:w-52 min-h-[44px] px-3 py-2 bg-[#191919] border border-neutral-700/80 rounded-xl text-sm text-neutral-100 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0] transition cursor-pointer">
+            <option value="sno">Sheet Order (#)</option>
+            <option value="priority">Follow-up Priority (P1 &rarr; P3)</option>
+            <option value="name-asc">Name (A &rarr; Z)</option>
+            <option value="name-desc">Name (Z &rarr; A)</option>
+            <option value="batch">Batch</option>
+            <option value="fno">Form No.</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Filter Chips -->
+      <div id="batch-chips-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4">
+
+    <!-- Collapsible Helper Panels -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+      <!-- Global WhatsApp Custom Message Template -->
+      <details class="group bg-[#262626] border border-neutral-800 rounded-2xl overflow-hidden">
+        <summary class="list-none cursor-pointer min-h-[48px] px-4 py-3 flex items-center justify-between gap-3 select-none hover:bg-neutral-800/50 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0 text-xs font-extrabold">
+              WA
+            </span>
+            <div class="min-w-0">
+              <span class="text-xs sm:text-sm font-bold text-[#FFFDD0] block truncate">
+                WhatsApp Custom Message Template
+              </span>
+              <span id="wa-template-status" class="text-[11px] text-neutral-400 block truncate">
+                Active: Mentorship Check-in (auto-fills {name}, {fno}, {batch})
+              </span>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+
+        <div class="px-4 pb-4 pt-2.5 border-t border-neutral-800 bg-[#191919]/70 space-y-2.5">
+          <div id="global-wa-presets" class="flex flex-wrap gap-1.5"></div>
+          <textarea
+            id="global-wa-template"
+            rows="3"
+            placeholder="Write a custom message template... Placeholders: {name}, {father}, {fno}, {batch}, {mentor}"
+            class="w-full px-3 py-2 rounded-xl bg-[#262626] border border-neutral-700 text-xs sm:text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-emerald-400/40 focus:border-emerald-400 transition"
+          ></textarea>
+          <p class="text-[11px] text-neutral-400">
+            Every <strong class="text-emerald-300">WA</strong> button uses this template. Tap <strong class="text-[#FFFDD0]">Msg</strong> next to any number to customize for one student, or <strong class="text-rose-300">WA?</strong> to flag numbers not on WhatsApp.
+          </p>
+        </div>
+      </details>
+
+      <!-- Collapsible Astra Auto-Fill Bookmarklet Helper + Data Backup -->
+      <details class="group bg-[#262626] border border-neutral-800 rounded-2xl overflow-hidden">
+        <summary class="list-none cursor-pointer min-h-[48px] px-4 py-3 flex items-center justify-between gap-3 select-none hover:bg-neutral-800/50 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#FFFDD0]/15 text-[#FFFDD0] border border-[#FFFDD0]/30 shrink-0 text-sm">
+              &#9889;
+            </span>
+            <div class="min-w-0">
+              <span class="text-xs sm:text-sm font-bold text-[#FFFDD0] block truncate">
+                Astra Auto-Fill &amp; Data Backup
+              </span>
+              <span class="text-[11px] text-neutral-400 block truncate">
+                Bookmarklet helper &amp; JSON backup/restore for notes &amp; status
+              </span>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-neutral-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+
+        <div class="px-4 pb-4 pt-2.5 border-t border-neutral-800 bg-[#191919]/70 space-y-3">
+          <ol class="text-xs text-neutral-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li>
+              Tap <strong class="text-[#FFFDD0]">Astra Report</strong> on any card to copy the 10-digit Form No. and open <code class="text-sky-300">astra.allen.in</code>.
+            </li>
+            <li>
+              On Astra, click your saved <strong class="text-[#FFFDD0]">Astra Auto-Fill Fno</strong> bookmark to auto-paste and click <strong class="text-[#FFFDD0]">Search</strong>.
+            </li>
+          </ol>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a
+              id="bookmarklet-anchor"
+              href="#"
+              class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#FFFDD0] text-[#1e1e1e] hover:bg-[#f5f2b0] border border-[#FFFDD0] shadow-sm transition cursor-grab active:cursor-grabbing"
+            >
+              <span>&#9889; Astra Auto-Fill Fno</span>
+            </a>
+
+            <button
+              id="copy-bookmarklet-btn"
+              type="button"
+              class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#262626] hover:bg-neutral-700 text-[#FFFDD0] border border-neutral-700 transition active:scale-[0.98]"
+            >
+              <span>Copy Bookmarklet</span>
+            </button>
+
+            <button
+              id="btn-backup-json"
+              type="button"
+              class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition active:scale-[0.98]"
+            >
+              <span>Backup Data (JSON)</span>
+            </button>
+
+            <label class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 transition cursor-pointer active:scale-[0.98]">
+              <span>Restore Backup</span>
+              <input id="input-restore-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Student Cards Grid -->
+    <section aria-label="Student Directory Cards">
+      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden bg-[#262626] border border-neutral-800 rounded-2xl p-8 sm:p-12 text-center">
+        <h2 class="text-base font-bold text-[#FFFDD0]">No matching students found</h2>
+        <p class="text-xs sm:text-sm text-neutral-400 mt-1">Try clearing your search or selecting All students.</p>
+        <button id="reset-btn" type="button" class="mt-4 min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-extrabold bg-[#FFFDD0] text-[#1e1e1e] hover:bg-[#f5f2b0] transition">
+          Reset Filters (Show All 44)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const RAW_STUDENTS = [
+      { sno: 1, fno: "2460334514", name: "DIVYANSHU SINGH", father: "DILIP KUMAR RAI", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "7505022598", m2: "6296228453", m3: "7505022598" },
+      { sno: 2, fno: "2460277107", name: "PALAK KHATARKAR", father: "PRAMOD KHATARKAR", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "7697421291", m2: "8085376352", m3: "7697421291" },
+      { sno: 3, fno: "2460503549", name: "NAMIT SHIVAPORI", father: "AMITAB SHAVAPORI", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "7869695117", m2: "9893760345", m3: "9893760345" },
+      { sno: 4, fno: "2460154863", name: "ARNAV MISHRA", father: "RITESH MISHRA", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "7999370847", m2: "8989646360", m3: "9425043140" },
+      { sno: 5, fno: "2460400978", name: "AYUSHMAN SINGH", father: "DEEPAK KUMAR", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "8120857066", m2: "9926794374", m3: "8839384826" },
+      { sno: 6, fno: "2460535578", name: "AASTHA SAHU", father: "DINESH KUMAR SAHU", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "8236047501", m2: "0", m3: "9826600839" },
+      { sno: 7, fno: "2460917533", name: "AMAN RAIKWAR", father: "VIRENDRA RAIKWAR", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "8839180069", m2: "8085458121", m3: "8085458121" },
+      { sno: 8, fno: "2460052636", name: "MOHD AAMIR AFTAB", father: "AFTAB ALAM", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "8962677106", m2: "9630422110", m3: "7415896304" },
+      { sno: 9, fno: "2460351504", name: "SOHAM BELAWAT", father: "KUDEEP BELAWAT", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9406921590", m2: "0", m3: "9406921590" },
+      { sno: 10, fno: "2460156586", name: "AAGYA SHANKHWAR", father: "ARVIND KUMAR", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9425009812", m2: "9425365768", m3: "9425009812" },
+      { sno: 11, fno: "2460202774", name: "TANVEER SHAFI", father: "ABDUL KAYYUM SHAFI", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9425637850", m2: "8989848989", m3: "8989848989" },
+      { sno: 12, fno: "2460156690", name: "NAVYA", father: "DHARMENDRA SINGH CHAUHAN", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9568487907", m2: "8528697842", m3: "9568487907" },
+      { sno: 13, fno: "2460180073", name: "DHRUVA MALANI", father: "JAYESH KUMAR MALANI", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9575981000", m2: "0", m3: "9575981000" },
+      { sno: 14, fno: "2460205364", name: "SURYANSH SINGH THAKUR", father: "SUSHIL THAKUR", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9623267200", m2: "9623277200", m3: "9623277200" },
+      { sno: 15, fno: "2460202510", name: "IBRAHIM SHAIKH", father: "AIJAZ AHMED SHAIKH", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9819814644", m2: "9920549207", m3: "6265039113" },
+      { sno: 16, fno: "2460145602", name: "KANISHK RISHISHWAR", father: "BRIJENDRA RISHISHWAR", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9926124247", m2: "9826224247", m3: "9926124247" },
+      { sno: 17, fno: "2460213661", name: "ADARSH KHAKRE", father: "SUBASH KHAKRE", batch: "BITN-I6-E01", mentor: "PAC SIR", m1: "9990180521", m2: "9284653696", m3: "9990180521" },
+      { sno: 18, fno: "2460670906", name: "NEEL UTTAMCHANDANI", father: "DEEPAK UTTAMCHANDANI", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9893406876", m2: "8602006876", m3: "7415116876" },
+      { sno: 19, fno: "2460201362", name: "AARJAV JAIN", father: "PRADEEP JAIN", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "8319035332", m2: "9893606305", m3: "8319035332" },
+      { sno: 20, fno: "2460353788", name: "RISHANN SHARMA", father: "RISHI SHARMA", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "7354608186", m2: "7049661648", m3: "7354608186" },
+      { sno: 21, fno: "2460274446", name: "AKSHAT JAIN", father: "NITESH JAIN", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "7869003282", m2: "9413102311", m3: "9131179662" },
+      { sno: 22, fno: "2460377591", name: "KRISHNA CHADAR", father: "", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "7999844573", m2: "7999844573", m3: "7999844573" },
+      { sno: 23, fno: "2460497131", name: "UNNATI BILWE", father: "RAMDAS SAKHARAM BILWE", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "8275733047", m2: "9404690325", m3: "9111444626" },
+      { sno: 24, fno: "2460571447", name: "PRATEEK PATEL", father: "NARENDRA PATEL", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "8287686785", m2: "8109658264", m3: "8287686785" },
+      { sno: 25, fno: "2460186956", name: "AKSHAT SINGH", father: "RAJESH SINGH", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "8318069062", m2: "8840533882", m3: "8840533882" },
+      { sno: 26, fno: "2460350110", name: "PAWAN PATIL", father: "PRAKASH PATIL", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9039831320", m2: "9424476605", m3: "9039831320" },
+      { sno: 27, fno: "2460384728", name: "DIVYA RAMCHANDANI", father: "JAGDISH RAMCHANDANI", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9098426429", m2: "9827308311", m3: "9827308311" },
+      { sno: 28, fno: "2460404742", name: "RISHIK KALE", father: "MANGALMURTI KALE", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9179743304", m2: "6264433280", m3: "9179743304" },
+      { sno: 29, fno: "2460574623", name: "PINTU PRAJAPATI", father: "VINOD KUMAR PRAJAPATI", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9399875869", m2: "7987878219", m3: "7987878219" },
+      { sno: 30, fno: "2460390213", name: "NAMAN RAGHUWANSHI", father: "KESHAV SINGH RAGHUWANSHI", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9425036934", m2: "9479776934", m3: "9425036934" },
+      { sno: 31, fno: "2460579038", name: "ATHARV PATEL", father: "RAMLAKHAN PATEL", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9425372388", m2: "7440536392", m3: "7440536392" },
+      { sno: 32, fno: "2460408019", name: "KAVYA LAKHERA", father: "AMIT LAKHERA", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9691107790", m2: "9340537687", m3: "9691107790" },
+      { sno: 33, fno: "2460541498", name: "CHARVEESAXENA", father: "VIKAS SAXENA", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9753913157", m2: "9826069117", m3: "9753913157" },
+      { sno: 34, fno: "2460437873", name: "DEV RAWAL", father: "ANIL", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9826706408", m2: "8470994394", m3: "8470994394" },
+      { sno: 35, fno: "2460365645", name: "BHARAT SONAKIYA", father: "PRANAV KUMAR SONAKIYA", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9826923551", m2: "9981744379", m3: "9826923551" },
+      { sno: 36, fno: "2460219659", name: "ATHARVA JAIN", father: "ASHISH JAIN", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9827535795", m2: "9755659597", m3: "9827535795" },
+      { sno: 37, fno: "2460263521", name: "AYUSH CHIKANE", father: "NANDKISHOR CHIKANE", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9827557684", m2: "9685833258", m3: "9827557684" },
+      { sno: 38, fno: "2460282830", name: "EKANSH DESHMUKH", father: "ASHISH DESHMUKH", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9892900036", m2: "9937002436", m3: "9136011511" },
+      { sno: 39, fno: "2460493302", name: "DEWANSH PRAJAPATI", father: "SURESH PRAJAPATI", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9893588701", m2: "8839249045", m3: "9893588701" },
+      { sno: 40, fno: "2460545162", name: "AASHNA TIWARI", father: "DR PRITESH TIWARI", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9893749294", m2: "9993078883", m3: "9893749294" },
+      { sno: 41, fno: "2460288663", name: "ANAY SHRIVASTAVA", father: "RAJESH SHRIVASTAVA", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9993171850", m2: "9131061939", m3: "9589904289" },
+      { sno: 42, fno: "2460445868", name: "ABHYA SINGH", father: "DINESH KUMAR", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9993271199", m2: "9630991555", m3: "9993271199" },
+      { sno: 43, fno: "2460580606", name: "PURVI", father: "SUNIL KUMAR RATHORE", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9993724180", m2: "9171906046", m3: "8085862282" },
+      { sno: 44, fno: "2460546429", name: "SIDDHARTH RAO", father: "RAJA RANJAN RAO", batch: "BITN-I6-M01", mentor: "PAC SIR", m1: "9997326000", m2: "9870691235", m3: "9997326000" }
+    ];
+
+    function toTitleCase(str) {
+      return String(str || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .split(" ")
+        .filter(Boolean)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(" ");
+    }
+
+    const STUDENTS = RAW_STUDENTS.map((s) => ({
+      sno: s.sno,
+      fno: s.fno,
+      name: toTitleCase(s.name),
+      father: s.father ? toTitleCase(s.father) : "",
+      batch: s.batch,
+      mentor: s.mentor,
+      m1: s.m1,
+      m2: s.m2,
+      m3: s.m3
+    }));
+
+    const ASTRA_REPORT_URL = "https://astra.allen.in/report-management/student-performance";
+    const KEEP_LABEL_URL = "https://keep.google.com/#label/Nurture%2520Mentee";
+    const BOOKMARKLET_CODE = `javascript:(async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(!t)return window['al'+'ert']('Clipboard is empty. Copy a Form No. first.');const inp=document.querySelector('input[type="text"],input:not([type])');if(!inp)return window['al'+'ert']('Form No. input box not found on this page.');const set=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;set.call(inp,t);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(()=>{const btn=[...document.querySelectorAll('button')].find(b=>/search/i.test(b.textContent));if(btn)btn.click();},150);}catch(e){window['al'+'ert']('Allow clipboard permission or paste manually: '+e.message);}})();`;
+
+    const WA_PRESETS = [
+      {
+        id: "checkin",
+        label: "Mentorship Check-in",
+        text: "Hello {name} (Fno: {fno}, {batch}), this is PAC Sir. How is your preparation going? Please share an update on your recent test performance and any doubts you need help with."
+      },
+      {
+        id: "parent",
+        label: "Parent Call Request",
+        text: "Namaste {father} ji, this is PAC Sir (Mentor, {batch}) regarding {name} (Form No: {fno}). Please let me know a convenient time for a brief call today to discuss academic progress."
+      },
+      {
+        id: "astra",
+        label: "Performance Follow-up",
+        text: "Hi {name} ({batch}, Fno: {fno}), I reviewed your performance report on Astra. Let's connect to discuss your subject-wise analysis and next action plan."
+      },
+      {
+        id: "blank",
+        label: "Blank Chat",
+        text: ""
+      }
+    ];
+
+    const QUICK_TAGS = ["Called", "WA Sent", "Parent Spoken", "Follow-up", "Astra Checked"];
+    const PHONE_ROLES = ["Father", "Mother", "Student", "Guardian", "Else"];
+
+    // Exact existing localStorage keys preserved for seamless pickup of previous notes/inputs
+    const NOTES_STORAGE_KEY = "nurture_mentees_26_27_notes_v1";
+    const EXTRA_PHONES_KEY = "nurture_mentees_26_27_extra_phones_v1";
+    const PHONE_ROLES_KEY = "nurture_mentees_26_27_phone_roles_v1";
+    const NO_WA_KEY = "nurture_mentees_26_27_no_wa_v1";
+    const WA_TEMPLATE_KEY = "nurture_mentees_26_27_wa_template_v1";
+    // New key for Admission Done status
+    const ADMISSION_DONE_KEY = "nurture_mentees_26_27_admission_v1";
+    // New key for Follow-up Priority Rating (1, 2, 3)
+    const FOLLOWUP_PRIORITY_KEY = "nurture_mentees_26_27_followup_priority_v1";
+    const UPDATED_AT_KEY = "nurture_mentees_26_27_updated_at_v1";
+    const GH_CONFIG_KEY = "nurture_mentees_26_27_gh_config_v1";
+
+    // Latest CSV snapshot baked in as default seed data
+    const INITIAL_SEED_DATA = {
+  "updatedAt": "2026-12-13T18:30:00.000Z",
+  "notes": {
+    "2460334514": "Asked Deepak sir to call. • Follow-up • Parent Spoken. Father will come on Sunday 13th Dec. 5%ASAT",
+    "2460277107": "WA Sent. 15% scholarship. Min 124000 • Called",
+    "2460503549": "WA Sent • Parent Spoken. 10% student favorable and",
+    "2460154863": "WA Sent • Parent Spoken. Will come after 10th Dec.",
+    "2460400978": "Brother Divyanshu studies here. Admission done. • WA Sent • Parent Spoken • Called",
+    "2460535578": "WA Sent. Father attended 3rd Dec session. Will come soon (last call 8Dec) • Called",
+    "2460917533": "WA Sent. Here he lives with Mamaji. Father in Indore. Father come, discuss and decide. • Called",
+    "2460052636": "45% Kota Scholarship • WA Sent. Admission Done. • Called",
+    "2460351504": "WA Sent. Unresponsive number since beginning. No response after multiple calls.",
+    "2460156586": "WA Sent. Her name is not there in my mentee list.",
+    "2460202774": "WA Sent. Came for process 8th Dec. • Called",
+    "2460156690": "WA Sent. Critical parent. Highly complaining. • Called",
+    "2460180073": "WA Sent. CNR • Follow-up. Fee discussion done. • Called",
+    "2460205364": "WA Sent. Heavy parent expectations.",
+    "2460202510": "WA Sent. • Called. Father positive about admission.",
+    "2460145602": "WA Sent. Postponing and expecting that fee will be reduced further. Same thing he repeated to me too when I called. Will come on Saturday, 12th Dec",
+    "2460213661": "WA Sent • Parent Spoken. 127000 few negotiated.",
+    "2460670906": "WA Sent • Parent Spoken. Father out of India. Will come in January. Requested to call on WhatsApp due to roaming charges. Spoke to Neel. He wants to come in ACME. Asking for much more discounts in few. Speaking of other students getting more discounts even after getting less scholarship.",
+    "2460201362": "WA Sent • Parent Spoken. 15% ASAT. Finalised at 121500. But couldn't pay due to payment failure at their end.",
+    "2460353788": "WA Sent. He will take evening batch. Will take admission by 15th December. • Called",
+    "2460274446": "WA Sent. Telling that someone told them that they will get 50% scholarship next year in 12th. • Parent Spoken",
+    "2460377591": "WA Sent",
+    "2460497131": "WA Sent • Parent Spoken. Father from Amravati Maharastra. Will take admission. Mama ke yahan rehti hai Bhopal me.",
+    "2460571447": "WA Sent • Parent Spoken. Will visit 2nd week of December.",
+    "2460186956": "Parent not happy. Touch him later. Admission not done yet.",
+    "2460350110": "WA Sent • Parent Spoken. Parent will meet on 10th December.",
+    "2460384728": "Father in vidhansabha office. Will take admission positively. Tried to get approach through bureaucrats to get fee concession last time. • Called",
+    "2460574623": "Dr Amit Dhakad is his guardian. Speak to Pintu about this. Will take admission positively.Fee discussion done. Done. • Called",
+    "2460390213": "Parent Spoken. Appeared positive about admission.",
+    "2460437873": "Parent Spoken. Will visit next week. Positive about admission. Concerned about school exams. • Called. From Sehore. Will visit Saturday 19th Dec or 20th Dec.",
+    "2460219659": "WA Sent. Called and did not pick up.",
+    "2460263521": "WA Sent",
+    "2460282830": "Father hoping for few around 1 lakh. Last year spoke to Naman Nagadia ji. Seems to be cosy with deadlines. Spoke that since student is doing well institute should pay back!! • Parent Spoken • Astra Checked • Called",
+    "2460493302": "Positive about admission• Called. Father in Police department. Speaking of less fee expectations.",
+    "2460545162": "WA Sent. • Follow-up",
+    "2460288663": "WA Sent. Student attending classes in Restart batch. Informed about the enrollment. Positive about admission.",
+    "2460445868": "WA Sent",
+    "2460580606": "WA Sent",
+    "2460546429": "WA Sent. Call not recieved. Will come on 11th Dec for sure."
+  },
+  "extraPhones": {},
+  "phoneRoles": {
+    "2460154863_M1": "Father",
+    "2460917533_M1": "Father",
+    "2460670906_M1": "Father",
+    "2460274446_M1": "Mother",
+    "2460384728_M1": "Father",
+    "2460574623_M2": "Guardian",
+    "2460390213_M1": "Father",
+    "2460437873_M1": "Father",
+    "2460282830_M1": "Father",
+    "2460493302_M1": "Father"
+  },
+  "noWa": {},
+  "admissionDone": {
+    "2460277107": true,
+    "2460503549": true,
+    "2460400978": true,
+    "2460052636": true,
+    "2460202774": true,
+    "2460145602": true,
+    "2460213661": true,
+    "2460274446": true,
+    "2460571447": true,
+    "2460350110": true,
+    "2460384728": true,
+    "2460404742": true,
+    "2460574623": true,
+    "2460390213": true,
+    "2460263521": true,
+    "2460545162": true,
+    "2460445868": true,
+    "2460546429": true
+  },
+  "followupPriority": {
+    "2460334514": 1,
+    "2460154863": 3,
+    "2460535578": 1,
+    "2460917533": 3,
+    "2460351504": 3,
+    "2460156586": 1,
+    "2460202774": 3,
+    "2460156690": 1,
+    "2460180073": 2,
+    "2460205364": 2,
+    "2460202510": 1,
+    "2460145602": 1,
+    "2460670906": 3,
+    "2460201362": 2,
+    "2460353788": 2,
+    "2460274446": 2,
+    "2460377591": 1,
+    "2460571447": 2,
+    "2460186956": 3,
+    "2460384728": 2,
+    "2460574623": 2,
+    "2460390213": 2,
+    "2460579038": 1,
+    "2460408019": 3,
+    "2460541498": 3,
+    "2460437873": 2,
+    "2460365645": 1,
+    "2460219659": 1,
+    "2460263521": 1,
+    "2460282830": 3,
+    "2460493302": 2,
+    "2460545162": 2,
+    "2460288663": 1,
+    "2460445868": 2,
+    "2460580606": 3,
+    "2460546429": 2
+  }
+};
+
+    let state = {
+      search: "",
+      filter: "ALL",
+      sort: "sno",
+      notes: { ...INITIAL_SEED_DATA.notes },
+      extraPhones: { ...INITIAL_SEED_DATA.extraPhones },
+      phoneRoles: { ...INITIAL_SEED_DATA.phoneRoles },
+      noWa: { ...INITIAL_SEED_DATA.noWa },
+      admissionDone: { ...INITIAL_SEED_DATA.admissionDone },
+      followupPriority: { ...INITIAL_SEED_DATA.followupPriority },
+      updatedAt: INITIAL_SEED_DATA.updatedAt,
+      editingRoleKey: null,
+      addingPhoneFor: null,
+      waPresetId: "checkin",
+      waTemplate: WA_PRESETS[0].text,
+      modalTarget: null
+    };
+
+    let ghConfig = {
+      owner: "",
+      repo: "",
+      branch: "main",
+      path: "mentees-data.json",
+      token: ""
+    };
+
+    let ghFileSha = null;
+    let ghSyncTimer = null;
+    let ghSyncInFlight = false;
+    let ghPendingPush = false;
+    let ghLastSyncedAt = null;
+
+    try {
+      const savedConfig = localStorage.getItem(GH_CONFIG_KEY);
+      if (savedConfig) {
+        ghConfig = { ...ghConfig, ...JSON.parse(savedConfig) };
+      }
+
+      const savedUpdatedAt = localStorage.getItem(UPDATED_AT_KEY);
+      const hasLocalData = savedUpdatedAt || localStorage.getItem(NOTES_STORAGE_KEY) || localStorage.getItem(ADMISSION_DONE_KEY);
+
+      if (hasLocalData && (!savedUpdatedAt || savedUpdatedAt >= INITIAL_SEED_DATA.updatedAt)) {
+        const savedNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+        if (savedNotes) state.notes = JSON.parse(savedNotes);
+        const savedExtra = localStorage.getItem(EXTRA_PHONES_KEY);
+        if (savedExtra) state.extraPhones = JSON.parse(savedExtra);
+        const savedRoles = localStorage.getItem(PHONE_ROLES_KEY);
+        if (savedRoles) state.phoneRoles = JSON.parse(savedRoles);
+        const savedNoWa = localStorage.getItem(NO_WA_KEY);
+        if (savedNoWa) state.noWa = JSON.parse(savedNoWa);
+        const savedAdmission = localStorage.getItem(ADMISSION_DONE_KEY);
+        if (savedAdmission) state.admissionDone = JSON.parse(savedAdmission);
+        const savedPriority = localStorage.getItem(FOLLOWUP_PRIORITY_KEY);
+        if (savedPriority) state.followupPriority = JSON.parse(savedPriority);
+        if (savedUpdatedAt) state.updatedAt = savedUpdatedAt;
+      } else {
+        // First load or older local snapshot: seed localStorage with latest embedded CSV data
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(state.notes));
+        localStorage.setItem(EXTRA_PHONES_KEY, JSON.stringify(state.extraPhones));
+        localStorage.setItem(PHONE_ROLES_KEY, JSON.stringify(state.phoneRoles));
+        localStorage.setItem(NO_WA_KEY, JSON.stringify(state.noWa));
+        localStorage.setItem(ADMISSION_DONE_KEY, JSON.stringify(state.admissionDone));
+        localStorage.setItem(FOLLOWUP_PRIORITY_KEY, JSON.stringify(state.followupPriority));
+        localStorage.setItem(UPDATED_AT_KEY, state.updatedAt);
+      }
+
+      const savedWa = localStorage.getItem(WA_TEMPLATE_KEY);
+      if (savedWa !== null) {
+        state.waTemplate = savedWa;
+        const matched = WA_PRESETS.find((p) => p.text === savedWa);
+        state.waPresetId = matched ? matched.id : "custom";
+      }
+    } catch (e) {
+      // Ignore storage errors in restricted environments
+    }
+
+    function isGhConfigured() {
+      return Boolean(ghConfig.owner && ghConfig.repo && ghConfig.token);
+    }
+
+    function setGhStatusUI(status, detailText) {
+      const btn = document.getElementById("btn-gh-sync");
+      const dot = document.getElementById("gh-sync-dot");
+      const label = document.getElementById("gh-sync-label");
+      const statusLine = document.getElementById("gh-modal-status-line");
+      const lastSyncBox = document.getElementById("gh-last-sync-box");
+      if (!btn || !dot || !label) return;
+
+      btn.className = "min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition active:scale-[0.98] ";
+      dot.className = "w-2 h-2 rounded-full shrink-0 ";
+
+      if (status === "unconfigured") {
+        btn.className += "bg-[#262626] hover:bg-neutral-700 text-neutral-300 border-neutral-700";
+        dot.className += "bg-neutral-500";
+        label.textContent = "GitHub Sync";
+      } else if (status === "syncing") {
+        btn.className += "bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border-amber-500/40";
+        dot.className += "bg-amber-400 animate-pulse";
+        label.textContent = "Syncing...";
+      } else if (status === "synced") {
+        btn.className += "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border-emerald-500/40";
+        dot.className += "bg-emerald-400";
+        label.textContent = "Synced";
+      } else if (status === "error") {
+        btn.className += "bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border-rose-500/40";
+        dot.className += "bg-rose-400";
+        label.textContent = "Sync Error";
+      }
+
+      if (statusLine && detailText) {
+        statusLine.textContent = detailText;
+      }
+      if (lastSyncBox && ghLastSyncedAt) {
+        lastSyncBox.classList.remove("hidden");
+        lastSyncBox.textContent = `Connected to ${ghConfig.owner}/${ghConfig.repo} (${ghConfig.path}) • Last synced: ${new Date(ghLastSyncedAt).toLocaleTimeString("en-IN")}`;
+      }
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const binary = atob(b64.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function buildSyncPayload() {
+      return {
+        version: 4,
+        updatedAt: state.updatedAt,
+        notes: state.notes,
+        extraPhones: state.extraPhones,
+        phoneRoles: state.phoneRoles,
+        noWa: state.noWa,
+        admissionDone: state.admissionDone,
+        followupPriority: state.followupPriority,
+        waTemplate: state.waTemplate
+      };
+    }
+
+    function applyRemotePayload(parsed) {
+      if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+      if (parsed.extraPhones && typeof parsed.extraPhones === "object") state.extraPhones = parsed.extraPhones;
+      if (parsed.phoneRoles && typeof parsed.phoneRoles === "object") state.phoneRoles = parsed.phoneRoles;
+      if (parsed.noWa && typeof parsed.noWa === "object") state.noWa = parsed.noWa;
+      if (parsed.admissionDone && typeof parsed.admissionDone === "object") state.admissionDone = parsed.admissionDone;
+      if (parsed.followupPriority && typeof parsed.followupPriority === "object") state.followupPriority = parsed.followupPriority;
+      if (typeof parsed.waTemplate === "string") {
+        state.waTemplate = parsed.waTemplate;
+        const matched = WA_PRESETS.find((p) => p.text === state.waTemplate);
+        state.waPresetId = matched ? matched.id : "custom";
+        const globalTa = document.getElementById("global-wa-template");
+        if (globalTa) globalTa.value = state.waTemplate;
+      }
+      if (parsed.updatedAt) state.updatedAt = parsed.updatedAt;
+
+      try {
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(state.notes));
+        localStorage.setItem(EXTRA_PHONES_KEY, JSON.stringify(state.extraPhones));
+        localStorage.setItem(PHONE_ROLES_KEY, JSON.stringify(state.phoneRoles));
+        localStorage.setItem(NO_WA_KEY, JSON.stringify(state.noWa));
+        localStorage.setItem(ADMISSION_DONE_KEY, JSON.stringify(state.admissionDone));
+        localStorage.setItem(FOLLOWUP_PRIORITY_KEY, JSON.stringify(state.followupPriority));
+        localStorage.setItem(WA_TEMPLATE_KEY, state.waTemplate);
+        localStorage.setItem(UPDATED_AT_KEY, state.updatedAt);
+      } catch (e) {}
+
+      updateAdmissionSummaryBadge();
+      renderGlobalWaPresets();
+      renderFilterChips();
+      renderCards();
+    }
+
+    function getGhApiUrl() {
+      const cleanPath = (ghConfig.path || "mentees-data.json").replace(/^\/+/, "");
+      return `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${cleanPath}`;
+    }
+
+    async function pullFromGitHub(options = { force: false, silent: false }) {
+      if (!isGhConfigured()) {
+        setGhStatusUI("unconfigured", "Configure GitHub repo & token to enable auto-sync");
+        return;
+      }
+      setGhStatusUI("syncing", "Checking GitHub for latest changes...");
+      try {
+        const url = `${getGhApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || "main")}&_t=${Date.now()}`;
+        const res = await fetch(url, {
+          headers: {
+            "Authorization": `Bearer ${ghConfig.token}`,
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (res.status === 404) {
+          // Data file does not exist yet on GitHub — create it automatically!
+          ghFileSha = null;
+          await pushToGitHub({ silent: options.silent });
+          return;
+        }
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${res.status}`);
+        }
+
+        const fileObj = await res.json();
+        ghFileSha = fileObj.sha;
+        const decoded = base64ToUtf8(fileObj.content || "");
+        const remote = JSON.parse(decoded);
+
+        const remoteTime = remote.updatedAt ? new Date(remote.updatedAt).getTime() : 0;
+        const localTime = state.updatedAt ? new Date(state.updatedAt).getTime() : 0;
+
+        if (options.force || remoteTime > localTime) {
+          applyRemotePayload(remote);
+          ghLastSyncedAt = new Date().toISOString();
+          setGhStatusUI("synced", "Pulled latest data from GitHub");
+          if (!options.silent) showToast("Pulled latest data from GitHub");
+        } else if (localTime > remoteTime) {
+          await pushToGitHub({ silent: options.silent });
+        } else {
+          ghLastSyncedAt = new Date().toISOString();
+          setGhStatusUI("synced", "Up to date with GitHub");
+        }
+      } catch (err) {
+        setGhStatusUI("error", `Sync failed: ${err.message}`);
+        if (!options.silent) showToast(`GitHub sync error: ${err.message}`);
+      }
+    }
+
+    async function pushToGitHub(options = { silent: false }, isRetry = false) {
+      if (!isGhConfigured()) return;
+      if (ghSyncInFlight && !isRetry) {
+        ghPendingPush = true;
+        return;
+      }
+      ghSyncInFlight = true;
+      setGhStatusUI("syncing", "Saving changes to GitHub...");
+      try {
+        // Ensure we have the latest SHA if not yet fetched
+        if (!ghFileSha) {
+          const headRes = await fetch(`${getGhApiUrl()}?ref=${encodeURIComponent(ghConfig.branch || "main")}&_t=${Date.now()}`, {
+            headers: {
+              "Authorization": `Bearer ${ghConfig.token}`,
+              "Accept": "application/vnd.github+json"
+            }
+          });
+          if (headRes.ok) {
+            const headObj = await headRes.json();
+            ghFileSha = headObj.sha;
+          }
+        }
+
+        const payloadStr = JSON.stringify(buildSyncPayload(), null, 2);
+        const body = {
+          message: `Update mentees data (${new Date().toLocaleString("en-IN")})`,
+          content: utf8ToBase64(payloadStr),
+          branch: ghConfig.branch || "main"
+        };
+        if (ghFileSha) body.sha = ghFileSha;
+
+        const res = await fetch(getGhApiUrl(), {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${ghConfig.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (res.status === 409 && !isRetry) {
+          // SHA conflict from another device: refresh SHA and retry once
+          ghFileSha = null;
+          ghSyncInFlight = false;
+          return await pushToGitHub(options, true);
+        }
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${res.status}`);
+        }
+
+        const savedObj = await res.json();
+        if (savedObj.content && savedObj.content.sha) {
+          ghFileSha = savedObj.content.sha;
+        }
+        ghLastSyncedAt = new Date().toISOString();
+        setGhStatusUI("synced", "All changes saved to GitHub");
+        if (!options.silent) showToast("Saved to GitHub");
+      } catch (err) {
+        setGhStatusUI("error", `Save failed: ${err.message}`);
+        if (!options.silent) showToast(`GitHub save error: ${err.message}`);
+      } finally {
+        ghSyncInFlight = false;
+        if (ghPendingPush) {
+          ghPendingPush = false;
+          scheduleGitHubPush();
+        }
+      }
+    }
+
+    function scheduleGitHubPush() {
+      state.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(UPDATED_AT_KEY, state.updatedAt); } catch (e) {}
+      if (!isGhConfigured()) return;
+      setGhStatusUI("syncing", "Pending save to GitHub...");
+      if (ghSyncTimer) clearTimeout(ghSyncTimer);
+      ghSyncTimer = setTimeout(() => {
+        pushToGitHub({ silent: true });
+      }, 1500);
+    }
+
+    function openGhModal() {
+      document.getElementById("gh-owner").value = ghConfig.owner || "";
+      document.getElementById("gh-repo").value = ghConfig.repo || "";
+      document.getElementById("gh-branch").value = ghConfig.branch || "main";
+      document.getElementById("gh-path").value = ghConfig.path || "mentees-data.json";
+      document.getElementById("gh-token").value = ghConfig.token || "";
+      document.getElementById("gh-modal").classList.remove("hidden");
+    }
+
+    function closeGhModal() {
+      document.getElementById("gh-modal").classList.add("hidden");
+    }
+
+    function persistNotes() {
+      try { localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(state.notes)); } catch (e) {}
+      scheduleGitHubPush();
+    }
+
+    function persistExtraPhones() {
+      try { localStorage.setItem(EXTRA_PHONES_KEY, JSON.stringify(state.extraPhones)); } catch (e) {}
+      scheduleGitHubPush();
+    }
+
+    function persistPhoneRoles() {
+      try { localStorage.setItem(PHONE_ROLES_KEY, JSON.stringify(state.phoneRoles)); } catch (e) {}
+      scheduleGitHubPush();
+    }
+
+    function persistNoWa() {
+      try { localStorage.setItem(NO_WA_KEY, JSON.stringify(state.noWa)); } catch (e) {}
+      scheduleGitHubPush();
+    }
+
+    function persistAdmissionDone() {
+      try { localStorage.setItem(ADMISSION_DONE_KEY, JSON.stringify(state.admissionDone)); } catch (e) {}
+      scheduleGitHubPush();
+    }
+
+    function persistFollowupPriority() {
+      try { localStorage.setItem(FOLLOWUP_PRIORITY_KEY, JSON.stringify(state.followupPriority)); } catch (e) {}
+      scheduleGitHubPush();
+    }
+
+    function persistWaTemplate() {
+      try { localStorage.setItem(WA_TEMPLATE_KEY, state.waTemplate); } catch (e) {}
+      scheduleGitHubPush();
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatWaMessage(template, student) {
+      if (!template || !template.trim()) return "";
+      return template
+        .replace(/\{name\}/gi, student.name)
+        .replace(/\{father\}/gi, student.father || "Parent")
+        .replace(/\{fno\}/gi, student.fno)
+        .replace(/\{batch\}/gi, student.batch)
+        .replace(/\{mentor\}/gi, student.mentor);
+    }
+
+    function buildWaUrl(phone, message) {
+      const base = `https://wa.me/91${phone}`;
+      return message && message.trim()
+        ? `${base}?text=${encodeURIComponent(message.trim())}`
+        : base;
+    }
+
+    function copyTextToClipboard(text, toastMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) {
+          if (toastMsg) showToast(toastMsg);
+          return;
+        }
+      } catch (e) {}
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => { if (toastMsg) showToast(toastMsg); })
+          .catch(() => showToast("Unable to copy automatically"));
+      } else {
+        showToast("Unable to copy automatically");
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl bg-[#262626] text-[#FFFDD0] text-xs sm:text-sm font-semibold border border-[#FFFDD0]/35 shadow-2xl transform transition-all duration-200 translate-y-2 opacity-0 max-w-md";
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span class="break-words">${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    function isStudentCalled(student) {
+      const note = (state.notes[student.fno] || "").toLowerCase();
+      return note.includes("called") || note.includes("parent spoken");
+    }
+
+    function isStudentToBeCalled(student) {
+      return !isStudentCalled(student);
+    }
+
+    function isAdmissionDone(student) {
+      return !!state.admissionDone[student.fno];
+    }
+
+    function updateAdmissionSummaryBadge() {
+      const badge = document.getElementById("admission-summary-badge");
+      if (!badge) return;
+      const doneCount = STUDENTS.filter((s) => isAdmissionDone(s)).length;
+      badge.textContent = `Admission: ${doneCount}/${STUDENTS.length}`;
+    }
+
+    function toggleAdmissionDone(fno) {
+      const student = STUDENTS.find((s) => s.fno === fno);
+      if (!student) return;
+      if (state.admissionDone[fno]) {
+        delete state.admissionDone[fno];
+        showToast(`Marked ${student.name} as Admission Pending`);
+      } else {
+        state.admissionDone[fno] = true;
+        showToast(`Marked ${student.name} as Admission Done`);
+      }
+      persistAdmissionDone();
+      updateAdmissionSummaryBadge();
+      renderFilterChips();
+      renderCards();
+    }
+
+    function getStudentPriority(student) {
+      const val = Number(state.followupPriority[student.fno]);
+      return [1, 2, 3].includes(val) ? val : 0;
+    }
+
+    function hasAnyFollowup(student) {
+      const prio = getStudentPriority(student);
+      const note = (state.notes[student.fno] || "").toLowerCase();
+      return prio > 0 || note.includes("follow-up") || note.includes("followup");
+    }
+
+    function getPriorityBadgeStyle(prio) {
+      switch (prio) {
+        case 1: return "bg-rose-500/20 text-rose-300 border-rose-500/40";
+        case 2: return "bg-amber-500/20 text-amber-300 border-amber-500/40";
+        case 3: return "bg-sky-500/20 text-sky-300 border-sky-500/40";
+        default: return "";
+      }
+    }
+
+    function toggleFollowupPriority(fno, level) {
+      const student = STUDENTS.find((s) => s.fno === fno);
+      if (!student) return;
+      const numericLevel = Number(level);
+      const current = getStudentPriority(student);
+
+      if (current === numericLevel) {
+        delete state.followupPriority[fno];
+        showToast(`Cleared Follow-up Priority for ${student.name}`);
+      } else {
+        state.followupPriority[fno] = numericLevel;
+        const labels = { 1: "P1 (High)", 2: "P2 (Medium)", 3: "P3 (Low)" };
+        showToast(`Set ${student.name} to Follow-up Priority ${labels[numericLevel]}`);
+      }
+      persistFollowupPriority();
+      renderFilterChips();
+      renderCards();
+    }
+    function copyBasicStudentDetails(fno) {
+      const student = STUDENTS.find((s) => s.fno === fno);
+      if (!student) return;
+
+      const phoneLines = getStudentAllNumbers(student).map((item) => {
+        const role = state.phoneRoles[`${student.fno}_${item.label}`];
+        const isNoWa = !!state.noWa[`${student.fno}_${item.number}`];
+        const labelPart = role ? `${role} (${item.label})` : item.label;
+        const noWaPart = isNoWa ? " [No WA]" : "";
+        return `• ${labelPart}: ${item.number}${noWaPart}`;
+      });
+
+      const admStatus = isAdmissionDone(student) ? "Done ✅" : "Pending";
+      const prio = getStudentPriority(student);
+      const prioLine = prio ? `Follow-up Priority: P${prio}` : "";
+
+      const waDetailsText = [
+        `*Student Details*`,
+        `Name: *${student.name}*`,
+        `Form No.: *${student.fno}*`,
+        `Batch: ${student.batch}`,
+        `Father: ${student.father || "Not Provided"}`,
+        `Admission: ${admStatus}`,
+        prioLine,
+        `Mentor: ${student.mentor}`,
+        `Mobile:`,
+        ...phoneLines
+      ].filter(Boolean).join("\n");
+
+      copyTextToClipboard(
+        waDetailsText,
+        `Copied ${student.name}'s basic details — Ready to paste on WhatsApp`
+      );
+    }
+
+    function launchPerformanceReport(fno, studentName) {
+      copyTextToClipboard(fno, `Copied Fno ${fno} (${studentName}) — Opening Astra Report`);
+      window.open(ASTRA_REPORT_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function launchGoogleKeepNote(fno) {
+      const student = STUDENTS.find((s) => s.fno === fno);
+      if (!student) return;
+
+      const today = new Date().toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+
+      const phonesLines = getStudentAllNumbers(student).map((item) => {
+        const role = state.phoneRoles[`${student.fno}_${item.label}`];
+        const isNoWa = !!state.noWa[`${student.fno}_${item.number}`];
+        const rolePart = role ? ` (${role})` : "";
+        const noWaPart = isNoWa ? " [No WA]" : "";
+        return `• ${item.label}${rolePart}: ${item.number}${noWaPart}`;
+      });
+
+      const localNote = (state.notes[student.fno] || "").trim();
+      const admText = isAdmissionDone(student) ? "Done" : "Pending";
+      const prio = getStudentPriority(student);
+      const prioPart = prio ? ` | Follow-up: P${prio}` : "";
+
+      const keepPayload = [
+        `${student.name} (Fno: ${student.fno}) - ${student.batch}`,
+        `Label: Nurture Mentee | Admission: ${admText}${prioPart} | Date: ${today}`,
+        `Father: ${student.father || "Not Provided"}`,
+        `Mentor: ${student.mentor}`,
+        `Contacts:`,
+        ...phonesLines,
+        localNote ? `Quick Log: ${localNote}` : "",
+        `---`,
+        `Notes: `
+      ].filter(Boolean).join("\n");
+
+      copyTextToClipboard(
+        keepPayload,
+        `Copied ${student.name}'s details — Opening Google Keep (Label: Nurture Mentee)`
+      );
+      window.open(KEEP_LABEL_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function getBatchBadgeClass(batch) {
+      return batch === "BITN-I6-E01"
+        ? "bg-violet-500/15 text-violet-300 border-violet-500/35"
+        : "bg-cyan-500/15 text-cyan-300 border-cyan-500/35";
+    }
+
+    function getStudentAllNumbers(s) {
+      const extras = state.extraPhones[s.fno] || [];
+      const raw = [
+        { label: "M1", number: s.m1, isExtra: false },
+        { label: "M2", number: s.m2, isExtra: false },
+        { label: "M3", number: s.m3, isExtra: false },
+        ...extras.map((num, idx) => ({ label: `E${idx + 1}`, number: num, isExtra: true }))
+      ];
+      const seen = new Set();
+      const unique = [];
+      for (const item of raw) {
+        const clean = String(item.number || "").trim();
+        if (!clean || clean === "0" || clean.length < 10) continue;
+        if (seen.has(clean)) continue;
+        seen.add(clean);
+        unique.push({ ...item, number: clean });
+      }
+      return unique;
+    }
+
+    function getRoleBadgeStyle(role) {
+      switch (role) {
+        case "Father": return "bg-sky-500/20 text-sky-300 border-sky-400/40";
+        case "Mother": return "bg-pink-500/20 text-pink-300 border-pink-400/40";
+        case "Student": return "bg-emerald-500/20 text-emerald-300 border-emerald-400/40";
+        case "Guardian": return "bg-amber-500/20 text-amber-300 border-amber-400/40";
+        case "Else": return "bg-violet-500/20 text-violet-300 border-violet-400/40";
+        default: return "bg-[#262626] text-[#FFFDD0] border-neutral-700 hover:border-[#FFFDD0]/50";
+      }
+    }
+
+    function toggleRolePicker(fno, label) {
+      const key = `${fno}_${label}`;
+      state.editingRoleKey = state.editingRoleKey === key ? null : key;
+      renderCards();
+    }
+
+    function setPhoneRole(fno, label, role) {
+      const key = `${fno}_${label}`;
+      if (!role) {
+        delete state.phoneRoles[key];
+        showToast(`Cleared label for ${label}`);
+      } else {
+        state.phoneRoles[key] = role;
+        showToast(`Labeled ${label} as ${role}`);
+      }
+      state.editingRoleKey = null;
+      persistPhoneRoles();
+      renderCards();
+    }
+
+    function toggleNoWa(fno, phone) {
+      const key = `${fno}_${phone}`;
+      if (state.noWa[key]) {
+        delete state.noWa[key];
+        showToast(`Marked ${phone} as available on WhatsApp`);
+      } else {
+        state.noWa[key] = true;
+        showToast(`Flagged ${phone} as NOT on WhatsApp`);
+      }
+      persistNoWa();
+      renderFilterChips();
+      renderCards();
+    }
+
+    function toggleAddPhoneForm(fno) {
+      state.addingPhoneFor = state.addingPhoneFor === fno ? null : fno;
+      renderCards();
+      if (state.addingPhoneFor === fno) {
+        setTimeout(() => {
+          const inp = document.getElementById(`new-phone-input-${fno}`);
+          if (inp) inp.focus();
+        }, 40);
+      }
+    }
+
+    function saveNewPhone(fno) {
+      const inp = document.getElementById(`new-phone-input-${fno}`);
+      if (!inp) return;
+      const digits = inp.value.replace(/\D/g, "");
+      if (digits.length < 10) {
+        showToast("Enter a valid 10-digit mobile number");
+        inp.focus();
+        return;
+      }
+      const cleanPhone = digits.slice(-10);
+      const existing = state.extraPhones[fno] || [];
+      if (existing.includes(cleanPhone)) {
+        showToast("Number already added");
+        return;
+      }
+      state.extraPhones[fno] = [...existing, cleanPhone];
+      state.addingPhoneFor = null;
+      persistExtraPhones();
+      showToast(`Added ${cleanPhone}`);
+      renderCards();
+    }
+
+    function removeExtraPhone(fno, phone) {
+      const existing = state.extraPhones[fno] || [];
+      state.extraPhones[fno] = existing.filter((p) => p !== phone);
+      delete state.noWa[`${fno}_${phone}`];
+      persistExtraPhones();
+      persistNoWa();
+      showToast(`Removed ${phone}`);
+      renderFilterChips();
+      renderCards();
+    }
+
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.max(44, el.scrollHeight) + "px";
+    }
+
+    function handleNoteInput(fno, textareaEl) {
+      const val = textareaEl.value;
+      if (val.trim().length > 0) {
+        state.notes[fno] = val;
+      } else {
+        delete state.notes[fno];
+      }
+      persistNotes();
+      autoResizeTextarea(textareaEl);
+      updateNoteIndicators(fno);
+      renderFilterChips();
+    }
+
+    function toggleQuickTag(fno, tag) {
+      const current = (state.notes[fno] || "").trim();
+      const parts = current ? current.split(/\s*•\s*/).map((p) => p.trim()).filter(Boolean) : [];
+      const idx = parts.findIndex((p) => p.toLowerCase() === tag.toLowerCase());
+      if (idx > -1) parts.splice(idx, 1);
+      else parts.push(tag);
+
+      const updated = parts.join(" • ");
+      if (updated) state.notes[fno] = updated;
+      else delete state.notes[fno];
+      persistNotes();
+
+      if (["HAS_NOTES", "TO_BE_CALLED", "FOLLOWUP_ANY"].includes(state.filter)) {
+        renderFilterChips();
+        renderCards();
+        return;
+      }
+
+      const ta = document.getElementById(`note-input-${fno}`);
+      if (ta) {
+        ta.value = updated;
+        autoResizeTextarea(ta);
+      }
+      updateNoteIndicators(fno);
+      renderFilterChips();
+    }
+
+    function clearStudentNote(fno, studentName) {
+      if (!state.notes[fno]) return;
+      delete state.notes[fno];
+      persistNotes();
+      showToast(`Cleared note for ${studentName}`);
+      if (["HAS_NOTES", "TO_BE_CALLED", "FOLLOWUP_ANY"].includes(state.filter)) {
+        renderFilterChips();
+        renderCards();
+        return;
+      }
+      const ta = document.getElementById(`note-input-${fno}`);
+      if (ta) {
+        ta.value = "";
+        autoResizeTextarea(ta);
+      }
+      updateNoteIndicators(fno);
+      renderFilterChips();
+    }
+
+    function updateNoteIndicators(fno) {
+      const noteText = (state.notes[fno] || "").trim();
+      const hasNote = noteText.length > 0;
+      const admDone = !!state.admissionDone[fno];
+      const badge = document.getElementById(`note-badge-${fno}`);
+      if (badge) badge.classList.toggle("hidden", !hasNote);
+      const clearBtn = document.getElementById(`clear-note-btn-${fno}`);
+      if (clearBtn) clearBtn.classList.toggle("hidden", !hasNote);
+
+      const card = document.getElementById(`student-card-${fno}`);
+      if (card) {
+        card.classList.remove("border-emerald-500/50", "border-amber-400/50", "border-neutral-800");
+        if (admDone) {
+          card.classList.add("border-emerald-500/50");
+        } else if (hasNote) {
+          card.classList.add("border-amber-400/50");
+        } else {
+          card.classList.add("border-neutral-800");
+        }
+      }
+
+      QUICK_TAGS.forEach((tag) => {
+        const tagBtn = document.getElementById(`tag-${fno}-${tag.replace(/\s+/g, "-")}`);
+        if (tagBtn) {
+          const isActive = noteText.toLowerCase().includes(tag.toLowerCase());
+          tagBtn.className = isActive
+            ? "min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#FFFDD0] text-[#1e1e1e] border border-[#FFFDD0] transition active:scale-95"
+            : "min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#191919] text-neutral-300 hover:text-[#FFFDD0] border border-neutral-700/80 transition active:scale-95";
+        }
+      });
+    }
+
+    function openWaModal(fno, phone, label) {
+      const student = STUDENTS.find((s) => s.fno === fno);
+      if (!student) return;
+      state.modalTarget = { student, phone, label };
+
+      document.getElementById("wa-modal-subtitle").textContent = `${student.name} (${label}: ${phone})`;
+      const modalText = document.getElementById("wa-modal-text");
+      const initialMsg = formatWaMessage(state.waTemplate, student) || `Hello ${student.name} (Fno: ${student.fno}), `;
+      modalText.value = initialMsg;
+
+      const presetsEl = document.getElementById("wa-modal-presets");
+      presetsEl.innerHTML = WA_PRESETS.filter((p) => p.id !== "blank").map((p) => `
+        <button type="button" data-modal-preset="${p.id}" class="min-h-[34px] px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#191919] hover:bg-neutral-800 text-neutral-200 border border-neutral-700 transition">
+          ${escapeHTML(p.label)}
+        </button>
+      `).join("");
+
+      presetsEl.querySelectorAll("[data-modal-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = WA_PRESETS.find((p) => p.id === btn.dataset.modalPreset);
+          if (preset) {
+            modalText.value = formatWaMessage(preset.text, student);
+            updateModalSendLink();
+          }
+        });
+      });
+
+      updateModalSendLink();
+      document.getElementById("wa-modal").classList.remove("hidden");
+      modalText.focus();
+    }
+
+    function updateModalSendLink() {
+      if (!state.modalTarget) return;
+      const msg = document.getElementById("wa-modal-text").value;
+      document.getElementById("wa-modal-send").setAttribute("href", buildWaUrl(state.modalTarget.phone, msg));
+    }
+
+    function closeWaModal() {
+      document.getElementById("wa-modal").classList.add("hidden");
+      state.modalTarget = null;
+    }
+
+    function renderGlobalWaPresets() {
+      const container = document.getElementById("global-wa-presets");
+      const statusEl = document.getElementById("wa-template-status");
+      const activePreset = WA_PRESETS.find((p) => p.id === state.waPresetId);
+      statusEl.textContent = activePreset
+        ? `Active: ${activePreset.label}`
+        : "Active: Custom Template";
+
+      container.innerHTML = WA_PRESETS.map((p) => {
+        const active = state.waPresetId === p.id;
+        return `
+          <button
+            type="button"
+            data-global-preset="${p.id}"
+            class="${active
+              ? "min-h-[34px] px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-500 text-[#0f1f14] border border-emerald-400"
+              : "min-h-[34px] px-3 py-1 rounded-lg text-[11px] font-semibold bg-[#262626] text-neutral-300 hover:text-white border border-neutral-700"} transition"
+          >
+            ${escapeHTML(p.label)}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-global-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = WA_PRESETS.find((p) => p.id === btn.dataset.globalPreset);
+          if (!preset) return;
+          state.waPresetId = preset.id;
+          state.waTemplate = preset.text;
+          document.getElementById("global-wa-template").value = preset.text;
+          persistWaTemplate();
+          renderGlobalWaPresets();
+          renderCards();
+        });
+      });
+    }
+
+    function renderFilterChips() {
+      const container = document.getElementById("batch-chips-container");
+      const toBeCalledCount = STUDENTS.filter((s) => isStudentToBeCalled(s)).length;
+      const followupAnyCount = STUDENTS.filter((s) => hasAnyFollowup(s)).length;
+      const p1Count = STUDENTS.filter((s) => getStudentPriority(s) === 1).length;
+      const p2Count = STUDENTS.filter((s) => getStudentPriority(s) === 2).length;
+      const p3Count = STUDENTS.filter((s) => getStudentPriority(s) === 3).length;
+      const admissionDoneCount = STUDENTS.filter((s) => isAdmissionDone(s)).length;
+      const admissionPendingCount = STUDENTS.length - admissionDoneCount;
+      const notesCount = Object.values(state.notes).filter((v) => v && v.trim().length > 0).length;
+      const noWaStudentsCount = STUDENTS.filter((s) =>
+        getStudentAllNumbers(s).some((item) => !!state.noWa[`${s.fno}_${item.number}`])
+      ).length;
+      const e01Count = STUDENTS.filter((s) => s.batch === "BITN-I6-E01").length;
+      const m01Count = STUDENTS.filter((s) => s.batch === "BITN-I6-M01").length;
+
+      const chips = [
+        { key: "ALL", label: `All (${STUDENTS.length})` },
+        { key: "TO_BE_CALLED", label: `To Be Called (${toBeCalledCount})`, accent: "sky" },
+        { key: "FOLLOWUP_ANY", label: `Follow-up: Any (${followupAnyCount})`, accent: "violet" },
+        { key: "PRIORITY_1", label: `Priority 1 (${p1Count})`, accent: "rose" },
+        { key: "PRIORITY_2", label: `Priority 2 (${p2Count})`, accent: "amber" },
+        { key: "PRIORITY_3", label: `Priority 3 (${p3Count})`, accent: "sky" },
+        { key: "ADMISSION_DONE", label: `Admission Done (${admissionDoneCount})`, accent: "emerald" },
+        { key: "ADMISSION_PENDING", label: `Adm. Pending (${admissionPendingCount})`, accent: "orange" },
+        { key: "BITN-I6-E01", label: `BITN-I6-E01 (${e01Count})` },
+        { key: "BITN-I6-M01", label: `BITN-I6-M01 (${m01Count})` },
+        { key: "HAS_NOTES", label: `Has Notes (${notesCount})`, accent: "amber" },
+        { key: "HAS_NO_WA", label: `No WA Flag (${noWaStudentsCount})`, accent: "rose" }
+      ];
+
+      container.innerHTML = chips.map((c) => {
+        const isActive = state.filter === c.key;
+        let cls = "";
+        if (isActive) {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-extrabold transition bg-[#FFFDD0] text-[#1e1e1e] border border-[#FFFDD0] shadow-sm";
+        } else if (c.accent === "violet") {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold transition bg-[#262626] text-violet-300 hover:bg-neutral-800 border border-neutral-700/80";
+        } else if (c.accent === "sky") {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold transition bg-[#262626] text-sky-300 hover:bg-neutral-800 border border-neutral-700/80";
+        } else if (c.accent === "emerald") {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold transition bg-[#262626] text-emerald-300 hover:bg-neutral-800 border border-neutral-700/80";
+        } else if (c.accent === "orange") {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold transition bg-[#262626] text-orange-300 hover:bg-neutral-800 border border-neutral-700/80";
+        } else if (c.accent === "amber") {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold transition bg-[#262626] text-amber-300 hover:bg-neutral-800 border border-neutral-700/80";
+        } else if (c.accent === "rose") {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold transition bg-[#262626] text-rose-300 hover:bg-neutral-800 border border-neutral-700/80";
+        } else {
+          cls = "shrink-0 min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold transition bg-[#262626] text-neutral-300 hover:bg-neutral-800 border border-neutral-700/80";
+        }
+        return `<button type="button" data-filter-key="${c.key}" class="${cls}">${escapeHTML(c.label)}</button>`;
+      }).join("");
+
+      container.querySelectorAll("[data-filter-key]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filterKey;
+          renderFilterChips();
+          renderCards();
+        });
+      });
+    }
+
+    function getFilteredStudents() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = STUDENTS.filter((s) => {
+        const noteVal = (state.notes[s.fno] || "").trim();
+        const extras = state.extraPhones[s.fno] || [];
+        const hasNoWa = getStudentAllNumbers(s).some((item) => !!state.noWa[`${s.fno}_${item.number}`]);
+        const admDone = isAdmissionDone(s);
+        const prio = getStudentPriority(s);
+
+        let matchFilter = true;
+        if (state.filter === "TO_BE_CALLED") {
+          matchFilter = isStudentToBeCalled(s);
+        } else if (state.filter === "FOLLOWUP_ANY") {
+          matchFilter = hasAnyFollowup(s);
+        } else if (state.filter === "PRIORITY_1") {
+          matchFilter = prio === 1;
+        } else if (state.filter === "PRIORITY_2") {
+          matchFilter = prio === 2;
+        } else if (state.filter === "PRIORITY_3") {
+          matchFilter = prio === 3;
+        } else if (state.filter === "ADMISSION_DONE") {
+          matchFilter = admDone;
+        } else if (state.filter === "ADMISSION_PENDING") {
+          matchFilter = !admDone;
+        } else if (state.filter === "HAS_NOTES") {
+          matchFilter = noteVal.length > 0;
+        } else if (state.filter === "HAS_NO_WA") {
+          matchFilter = hasNoWa;
+        } else if (state.filter !== "ALL") {
+          matchFilter = s.batch === state.filter;
+        }
+
+        const prioSearchMatch =
+          (prio === 1 && ("p1".includes(q) || "priority 1".includes(q))) ||
+          (prio === 2 && ("p2".includes(q) || "priority 2".includes(q))) ||
+          (prio === 3 && ("p3".includes(q) || "priority 3".includes(q)));
+
+        const matchQuery =
+          !q ||
+          s.name.toLowerCase().includes(q) ||
+          s.father.toLowerCase().includes(q) ||
+          s.fno.includes(q) ||
+          s.m1.includes(q) ||
+          (s.m2 !== "0" && s.m2.includes(q)) ||
+          s.m3.includes(q) ||
+          extras.some((p) => p.includes(q)) ||
+          noteVal.toLowerCase().includes(q) ||
+          prioSearchMatch ||
+          (admDone && "admission done".includes(q)) ||
+          (!admDone && "admission pending".includes(q)) ||
+          (hasNoWa && ("no wa".includes(q) || "nowa".includes(q)));
+
+        return matchFilter && matchQuery;
+      });
+
+      filtered.sort((a, b) => {
+        switch (state.sort) {
+          case "priority": {
+            const pa = getStudentPriority(a) || 99;
+            const pb = getStudentPriority(b) || 99;
+            return pa - pb || a.sno - b.sno;
+          }
+          case "name-asc": return a.name.localeCompare(b.name) || a.sno - b.sno;
+          case "name-desc": return b.name.localeCompare(a.name) || a.sno - b.sno;
+          case "batch": return a.batch.localeCompare(b.batch) || a.sno - b.sno;
+          case "fno": return a.fno.localeCompare(b.fno) || a.sno - b.sno;
+          case "sno":
+          default: return a.sno - b.sno;
+        }
+      });
+
+      return filtered;
+    }
+
+    function renderPhoneRow(student, item) {
+      const isValid = item.number && item.number !== "0" && item.number.length >= 10;
+      if (!isValid) {
+        return `
+          <div class="flex items-center justify-between gap-2 bg-[#191919]/60 border border-neutral-800/80 rounded-xl px-3 py-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 text-center py-0.5 rounded-md text-[11px] font-bold bg-[#262626] text-neutral-500 border border-neutral-800">${escapeHTML(item.label)}</span>
+              <span class="text-xs text-neutral-500 italic">Not Provided</span>
+            </div>
+            <span class="text-[10px] text-neutral-600 uppercase font-semibold">N/A</span>
+          </div>
+        `;
+      }
+
+      const waMsg = formatWaMessage(state.waTemplate, student);
+      const waHref = buildWaUrl(item.number, waMsg);
+      const roleKey = `${student.fno}_${item.label}`;
+      const assignedRole = state.phoneRoles[roleKey] || "";
+      const isEditingRole = state.editingRoleKey === roleKey;
+      const roleBadgeCls = getRoleBadgeStyle(assignedRole);
+      const isNoWa = !!state.noWa[`${student.fno}_${item.number}`];
+
+      const rolePickerHtml = isEditingRole ? `
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 mt-1.5 border-t border-neutral-800/80">
+          <span class="text-[10px] font-semibold text-neutral-400 mr-0.5">Label ${escapeHTML(item.label)}:</span>
+          ${PHONE_ROLES.map((r) => `
+            <button
+              type="button"
+              data-set-role-fno="${escapeHTML(student.fno)}"
+              data-set-role-label="${escapeHTML(item.label)}"
+              data-set-role-val="${r}"
+              class="min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold border transition ${assignedRole === r ? "bg-[#FFFDD0] text-[#1e1e1e] border-[#FFFDD0]" : "bg-[#262626] text-neutral-200 hover:text-[#FFFDD0] border-neutral-700"}"
+            >
+              ${r}
+            </button>
+          `).join("")}
+          ${assignedRole ? `
+            <button
+              type="button"
+              data-set-role-fno="${escapeHTML(student.fno)}"
+              data-set-role-label="${escapeHTML(item.label)}"
+              data-set-role-val=""
+              class="min-h-[30px] px-2 py-0.5 rounded-lg text-[11px] font-semibold text-rose-300 bg-rose-500/10 border border-rose-500/30 transition"
+            >
+              Clear
+            </button>
+          ` : ""}
+        </div>
+      ` : "";
+
+      const waActionHtml = isNoWa ? `
+        <span
+          title="Flagged as NOT on WhatsApp (tap No WA button to re-enable)"
+          class="min-h-[36px] px-2 inline-flex items-center justify-center rounded-lg bg-neutral-800/60 text-neutral-500 border border-neutral-800 text-[11px] font-bold line-through select-none"
+        >
+          WA
+        </span>
+      ` : `
+        <a
+          href="${waHref}"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="WhatsApp ${escapeHTML(item.number)}"
+          aria-label="WhatsApp ${escapeHTML(item.number)}"
+          class="min-h-[36px] px-2.5 inline-flex items-center justify-center rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-extrabold transition"
+        >
+          WA
+        </a>
+
+        <button
+          type="button"
+          data-custom-wa-fno="${escapeHTML(student.fno)}"
+          data-custom-wa-phone="${escapeHTML(item.number)}"
+          data-custom-wa-label="${escapeHTML(item.label)}"
+          title="Custom WhatsApp Message"
+          aria-label="Custom WhatsApp Message"
+          class="min-h-[36px] px-2 inline-flex items-center justify-center rounded-lg bg-[#262626] hover:bg-neutral-700 text-[#FFFDD0] border border-neutral-700 text-[11px] font-semibold transition"
+        >
+          Msg
+        </button>
+      `;
+
+      return `
+        <div class="bg-[#191919] border ${isEditingRole ? "border-[#FFFDD0]/45" : isNoWa ? "border-rose-500/35" : "border-neutral-800"} rounded-xl px-2.5 py-1.5 transition-colors">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap sm:flex-nowrap">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <button
+                type="button"
+                data-toggle-role-fno="${escapeHTML(student.fno)}"
+                data-toggle-role-label="${escapeHTML(item.label)}"
+                title="Tap to label ${escapeHTML(item.label)} (Father, Mother, Student, Guardian, Else)"
+                class="shrink-0 min-h-[30px] px-2 py-0.5 rounded-md text-[11px] font-bold border transition active:scale-95 cursor-pointer ${roleBadgeCls}"
+              >
+                ${escapeHTML(item.label)}${assignedRole ? ` · ${escapeHTML(assignedRole)}` : ""}
+              </button>
+              <button
+                type="button"
+                data-copy-phone="${escapeHTML(item.number)}"
+                title="Tap to copy ${escapeHTML(item.number)}"
+                class="text-left font-mono text-xs sm:text-sm font-bold ${isNoWa ? "text-neutral-400" : "text-neutral-100"} hover:text-[#FFFDD0] truncate cursor-pointer"
+              >
+                ${escapeHTML(item.number)}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0 ml-auto">
+              <button
+                type="button"
+                data-copy-phone="${escapeHTML(item.number)}"
+                title="Copy ${escapeHTML(item.number)}"
+                aria-label="Copy ${escapeHTML(item.number)}"
+                class="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg bg-[#262626] hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+
+              <a
+                href="tel:+91${escapeHTML(item.number)}"
+                title="Call ${escapeHTML(item.number)}"
+                aria-label="Call ${escapeHTML(item.number)}"
+                class="min-h-[36px] min-w-[36px] px-2 inline-flex items-center justify-center gap-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-[11px] font-bold transition"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span class="hidden sm:inline">Call</span>
+              </a>
+
+              ${waActionHtml}
+
+              <button
+                type="button"
+                data-toggle-nowa-fno="${escapeHTML(student.fno)}"
+                data-toggle-nowa-phone="${escapeHTML(item.number)}"
+                title="${isNoWa ? "Unmark Not on WhatsApp" : "Flag as Not on WhatsApp"}"
+                aria-label="${isNoWa ? "Unmark Not on WhatsApp" : "Flag as Not on WhatsApp"}"
+                class="min-h-[36px] px-2 inline-flex items-center justify-center rounded-lg border text-[11px] font-bold transition active:scale-95 ${isNoWa ? "bg-rose-500/20 text-rose-300 border-rose-500/45 hover:bg-rose-500/30" : "bg-[#262626] text-neutral-400 hover:text-rose-300 border-neutral-700"}"
+              >
+                ${isNoWa ? "No WA" : "WA?"}
+              </button>
+
+              ${item.isExtra ? `
+                <button
+                  type="button"
+                  data-remove-phone-fno="${escapeHTML(student.fno)}"
+                  data-remove-phone-num="${escapeHTML(item.number)}"
+                  title="Remove added number"
+                  class="min-h-[36px] min-w-[30px] inline-flex items-center justify-center rounded-lg text-neutral-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                >
+                  &times;
+                </button>
+              ` : ""}
+            </div>
+          </div>
+          ${rolePickerHtml}
+        </div>
+      `;
+    }
+
+    function renderCards() {
+      const visible = getFilteredStudents();
+      const grid = document.getElementById("cards-grid");
+      const emptyState = document.getElementById("empty-state");
+      const showingBadge = document.getElementById("showing-badge");
+
+      showingBadge.textContent = `Showing ${visible.length} of ${STUDENTS.length}`;
+
+      if (visible.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = visible.map((s) => {
+        const snoStr = String(s.sno).padStart(2, "0");
+        const noteText = state.notes[s.fno] || "";
+        const hasNote = noteText.trim().length > 0;
+        const admDone = isAdmissionDone(s);
+        const prio = getStudentPriority(s);
+        const badgeCls = getBatchBadgeClass(s.batch);
+        const phones = getStudentAllNumbers(s);
+        const isAdding = state.addingPhoneFor === s.fno;
+
+        const cardBorderCls = admDone
+          ? "border-emerald-500/50"
+          : prio === 1
+            ? "border-rose-500/50"
+            : hasNote
+              ? "border-amber-400/50"
+              : "border-neutral-800";
+
+        const priorityButtonsHtml = [1, 2, 3].map((lvl) => {
+          const isSelected = prio === lvl;
+          const activeCls = lvl === 1
+            ? "bg-rose-500 text-white border-rose-400 shadow-sm"
+            : lvl === 2
+              ? "bg-amber-400 text-[#1e1e1e] border-amber-300 shadow-sm"
+              : "bg-sky-400 text-[#0f172a] border-sky-300 shadow-sm";
+          const idleCls = lvl === 1
+            ? "bg-[#262626] text-rose-300/80 hover:text-rose-200 border-neutral-700"
+            : lvl === 2
+              ? "bg-[#262626] text-amber-300/80 hover:text-amber-200 border-neutral-700"
+              : "bg-[#262626] text-sky-300/80 hover:text-sky-200 border-neutral-700";
+          return `
+            <button
+              type="button"
+              data-set-priority-fno="${escapeHTML(s.fno)}"
+              data-set-priority-val="${lvl}"
+              title="Set Follow-up Priority P${lvl} (tap again to clear)"
+              class="min-h-[32px] min-w-[34px] px-2 rounded-lg text-[11px] font-extrabold border transition active:scale-95 ${isSelected ? activeCls : idleCls}"
+            >
+              P${lvl}
+            </button>
+          `;
+        }).join("");
+
+        const quickTagsHtml = QUICK_TAGS.map((tag) => {
+          const isActive = noteText.toLowerCase().includes(tag.toLowerCase());
+          const btnClass = isActive
+            ? "min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#FFFDD0] text-[#1e1e1e] border border-[#FFFDD0] transition active:scale-95"
+            : "min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#191919] text-neutral-300 hover:text-[#FFFDD0] border border-neutral-700/80 transition active:scale-95";
+          return `<button id="tag-${s.fno}-${tag.replace(/\s+/g, "-")}" type="button" data-tag-fno="${s.fno}" data-tag-name="${escapeHTML(tag)}" class="${btnClass}">+ ${escapeHTML(tag)}</button>`;
+        }).join("");
+
+        return `
+          <article id="student-card-${s.fno}" class="bg-[#262626] border ${cardBorderCls} rounded-2xl p-4 shadow-lg shadow-black/25 flex flex-col justify-between gap-3.5 transition-colors">
+            <div class="space-y-3">
+              <!-- Card Header -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#191919] text-[#FFFDD0] border border-neutral-700 shrink-0 mt-0.5">
+                    #${snoStr}
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h2 class="text-base font-bold text-[#FFFDD0] leading-snug break-words">
+                        ${escapeHTML(s.name)}
+                      </h2>
+                      ${prio ? `
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-extrabold border ${getPriorityBadgeStyle(prio)}">
+                          P${prio}
+                        </span>
+                      ` : ""}
+                      <span id="note-badge-${s.fno}" class="${hasNote ? "" : "hidden"} inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                        NOTE
+                      </span>
+                    </div>
+                    <p class="text-xs text-neutral-400 mt-0.5 truncate">
+                      Father: <span class="text-neutral-200 font-medium">${s.father ? escapeHTML(s.father) : "Not Provided"}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${badgeCls}">
+                  ${escapeHTML(s.batch)}
+                </span>
+              </div>
+
+              <!-- Admission Status Toggle + Follow-up Priority Selector -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- Admission Done Toggle Button -->
+                <button
+                  type="button"
+                  data-toggle-admission-fno="${escapeHTML(s.fno)}"
+                  title="Tap to toggle Admission Done status"
+                  class="min-h-[42px] px-3 py-1.5 rounded-xl border text-xs font-extrabold flex items-center justify-between gap-2 transition active:scale-[0.98] ${
+                    admDone
+                      ? "bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border-emerald-400/50"
+                      : "bg-[#191919] hover:bg-neutral-800 text-neutral-300 border-neutral-700"
+                  }"
+                >
+                  <span class="flex items-center gap-1.5 truncate">
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] ${
+                      admDone ? "bg-emerald-400 text-[#0f1f14]" : "bg-neutral-700 text-neutral-400"
+                    }">
+                      ${admDone ? "✓" : "•"}
+                    </span>
+                    <span class="truncate">${admDone ? "Admission Done" : "Adm: Pending"}</span>
+                  </span>
+                  <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                    admDone ? "bg-emerald-400/20 text-emerald-300" : "bg-neutral-800 text-neutral-400"
+                  }">
+                    ${admDone ? "Done" : "Mark"}
+                  </span>
+                </button>
+
+                <!-- Follow-up Priority Rating (P1, P2, P3) -->
+                <div class="flex items-center justify-between gap-1.5 bg-[#191919] border border-neutral-800 rounded-xl px-2.5 py-1 min-h-[42px]">
+                  <span class="text-[11px] font-semibold text-neutral-400 whitespace-nowrap">Follow-up:</span>
+                  <div class="flex items-center gap-1">
+                    ${priorityButtonsHtml}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Number + Copy -->
+              <div class="flex items-center justify-between gap-2 bg-[#191919] border border-neutral-800 rounded-xl px-3 py-1.5 min-h-[40px]">
+                <div class="text-xs sm:text-sm font-mono text-neutral-200 truncate">
+                  <span class="text-neutral-400 font-sans font-medium">Fno:</span>
+                  <span class="font-bold tracking-wide text-white">${escapeHTML(s.fno)}</span>
+                </div>
+                <button
+                  type="button"
+                  data-copy-fno="${escapeHTML(s.fno)}"
+                  class="min-h-[32px] px-2.5 inline-flex items-center justify-center gap-1 rounded-lg bg-[#262626] hover:bg-neutral-700 text-[#FFFDD0] border border-neutral-700 text-[11px] font-semibold transition shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Copy Fno</span>
+                </button>
+              </div>
+
+              <!-- Quick Action Buttons: Copy Basic Info (WhatsApp) + Astra Report + Google Keep Note -->
+              <div class="grid grid-cols-3 gap-1.5">
+                <button
+                  type="button"
+                  data-copy-details-fno="${escapeHTML(s.fno)}"
+                  title="Copy basic student details to paste on WhatsApp"
+                  class="min-h-[42px] px-2 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold text-[11px] flex items-center justify-center gap-1 transition active:scale-[0.99]"
+                >
+                  <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                  <span class="truncate">Copy Info</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-astra-fno="${escapeHTML(s.fno)}"
+                  data-astra-name="${escapeHTML(s.name)}"
+                  title="Copy Fno & open Astra Performance Page"
+                  class="min-h-[42px] px-2 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 active:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-[11px] flex items-center justify-center gap-1 transition active:scale-[0.99]"
+                >
+                  <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span class="truncate">Astra</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-keep-fno="${escapeHTML(s.fno)}"
+                  title="Copy student details & open Google Keep (Nurture Mentee label)"
+                  class="min-h-[42px] px-2 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 active:bg-amber-400/30 border border-amber-400/45 text-amber-200 font-bold text-[11px] flex items-center justify-center gap-1 transition active:scale-[0.99]"
+                >
+                  <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                  <span class="truncate">Keep Note</span>
+                </button>
+              </div>
+
+              <!-- Mobile Numbers M1, M2, M3 -->
+              <div class="pt-2 border-t border-neutral-800 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-[#FFFDD0]">Mobile Numbers</span>
+                  <button
+                    type="button"
+                    data-add-phone-fno="${escapeHTML(s.fno)}"
+                    class="min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-[#191919] hover:bg-neutral-800 text-[#FFFDD0] border border-neutral-700 transition"
+                  >
+                    + Add Phone
+                  </button>
+                </div>
+
+                ${phones.map((item) => renderPhoneRow(s, item)).join("")}
+
+                ${isAdding ? `
+                  <div class="flex items-center gap-2 pt-1.5">
+                    <input
+                      id="new-phone-input-${s.fno}"
+                      type="tel"
+                      inputmode="numeric"
+                      maxlength="13"
+                      placeholder="10-digit mobile..."
+                      data-new-phone-fno="${s.fno}"
+                      class="flex-1 min-h-[42px] px-3 py-1.5 rounded-xl bg-[#191919] border border-[#FFFDD0]/50 text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40"
+                    />
+                    <button type="button" data-save-phone-fno="${s.fno}" class="min-h-[42px] px-3.5 rounded-xl bg-[#FFFDD0] text-[#1e1e1e] text-xs font-extrabold hover:bg-[#f6f3b4] transition">Save</button>
+                    <button type="button" data-cancel-phone-fno="${s.fno}" class="min-h-[42px] px-2.5 rounded-xl bg-[#191919] text-neutral-400 border border-neutral-700 text-xs font-semibold">Cancel</button>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+
+            <!-- Short Notes & Quick Tags -->
+            <div class="pt-3 border-t border-neutral-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="note-input-${s.fno}" class="text-xs font-bold text-[#FFFDD0]">Short Notes</label>
+                <button
+                  id="clear-note-btn-${s.fno}"
+                  type="button"
+                  data-clear-note-fno="${s.fno}"
+                  data-clear-note-name="${escapeHTML(s.name)}"
+                  class="${hasNote ? "" : "hidden"} min-h-[28px] px-2 py-0.5 rounded-lg text-[11px] font-semibold text-rose-300 hover:bg-rose-500/15 border border-rose-500/25 transition"
+                >
+                  Clear
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${quickTagsHtml}</div>
+              <textarea
+                id="note-input-${s.fno}"
+                rows="1"
+                data-note-fno="${s.fno}"
+                placeholder="Type short note (auto-saves)..."
+                class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#191919] border border-neutral-700/80 text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0] resize-none overflow-hidden leading-snug transition"
+              >${escapeHTML(noteText)}</textarea>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      visible.forEach((s) => {
+        const ta = document.getElementById(`note-input-${s.fno}`);
+        if (ta) autoResizeTextarea(ta);
+      });
+    }
+
+    function copyFormattedSummary() {
+      const visible = getFilteredStudents();
+      if (!visible.length) {
+        showToast("No students to copy");
+        return;
+      }
+      const lines = [
+        "Nurture Mentees 2026-27 (Mentor: PAC SIR)",
+        `Showing ${visible.length} Student(s):`,
+        "----------------------------------------"
+      ];
+      visible.forEach((s) => {
+        const note = (state.notes[s.fno] || "").trim();
+        const admStatus = isAdmissionDone(s) ? "Admission: Done" : "Admission: Pending";
+        const prio = getStudentPriority(s);
+        const prioStr = prio ? ` | Priority: P${prio}` : "";
+        const phonesStr = getStudentAllNumbers(s).map((item) => {
+          const role = state.phoneRoles[`${s.fno}_${item.label}`];
+          const isNoWa = !!state.noWa[`${s.fno}_${item.number}`];
+          const labelPart = role ? `${item.label}(${role})` : item.label;
+          const noWaPart = isNoWa ? " [No WA]" : "";
+          return `${labelPart}: ${item.number}${noWaPart}`;
+        }).join(", ");
+        lines.push(`${s.sno}. ${s.name} (${s.batch}) | Fno: ${s.fno} | ${admStatus}${prioStr}${s.father ? " | Father: " + s.father : ""} | ${phonesStr}${note ? " | Note: " + note : ""}`);
+      });
+      copyTextToClipboard(lines.join("\n"), `Copied summary for ${visible.length} students`);
+    }
+
+    function exportCSV() {
+      const visible = getFilteredStudents();
+      if (!visible.length) {
+        showToast("No records to export");
+        return;
+      }
+      const headers = ["S.No.", "Form Number", "Student Name", "Father Name", "Batch", "Admission Status", "Follow-up Priority", "Assigned Mentor", "Mobile Numbers (Unique & Labeled)", "Short Notes"];
+      const rows = visible.map((s) => {
+        const prio = getStudentPriority(s);
+        const phonesCsv = getStudentAllNumbers(s).map((item) => {
+          const role = state.phoneRoles[`${s.fno}_${item.label}`];
+          const isNoWa = !!state.noWa[`${s.fno}_${item.number}`];
+          const labelPart = role ? `${item.label} [${role}]` : item.label;
+          const noWaPart = isNoWa ? " (No WA)" : "";
+          return `${labelPart}: ${item.number}${noWaPart}`;
+        }).join("; ");
+        return [
+          s.sno,
+          s.fno,
+          `"${s.name.replace(/"/g, '""')}"`,
+          `"${s.father.replace(/"/g, '""')}"`,
+          s.batch,
+          isAdmissionDone(s) ? "Admission Done" : "Pending",
+          prio ? `P${prio}` : "",
+          `"${s.mentor}"`,
+          `"${phonesCsv}"`,
+          `"${(state.notes[s.fno] || "").trim().replace(/"/g, '""')}"`
+        ];
+      });
+      const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.setAttribute("download", "Nurture_Mentees_2026-27_Directory.csv");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${visible.length} records to CSV`);
+    }
+
+    function downloadJsonBackup() {
+      const payload = {
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        notes: state.notes,
+        extraPhones: state.extraPhones,
+        phoneRoles: state.phoneRoles,
+        noWa: state.noWa,
+        admissionDone: state.admissionDone,
+        followupPriority: state.followupPriority,
+        waTemplate: state.waTemplate
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.setAttribute("download", "Nurture_Mentees_Backup.json");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded JSON backup of all notes & statuses");
+    }
+
+    function restoreJsonBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.notes && typeof parsed.notes === "object") {
+            state.notes = { ...state.notes, ...parsed.notes };
+            persistNotes();
+          }
+          if (parsed.extraPhones && typeof parsed.extraPhones === "object") {
+            state.extraPhones = { ...state.extraPhones, ...parsed.extraPhones };
+            persistExtraPhones();
+          }
+          if (parsed.phoneRoles && typeof parsed.phoneRoles === "object") {
+            state.phoneRoles = { ...state.phoneRoles, ...parsed.phoneRoles };
+            persistPhoneRoles();
+          }
+          if (parsed.noWa && typeof parsed.noWa === "object") {
+            state.noWa = { ...state.noWa, ...parsed.noWa };
+            persistNoWa();
+          }
+          if (parsed.admissionDone && typeof parsed.admissionDone === "object") {
+            state.admissionDone = { ...state.admissionDone, ...parsed.admissionDone };
+            persistAdmissionDone();
+          }
+          if (parsed.followupPriority && typeof parsed.followupPriority === "object") {
+            state.followupPriority = { ...state.followupPriority, ...parsed.followupPriority };
+            persistFollowupPriority();
+          }
+          if (typeof parsed.waTemplate === "string") {
+            state.waTemplate = parsed.waTemplate;
+            persistWaTemplate();
+            document.getElementById("global-wa-template").value = state.waTemplate;
+          }
+          updateAdmissionSummaryBadge();
+          renderGlobalWaPresets();
+          renderFilterChips();
+          renderCards();
+          showToast("Restored backup data successfully!");
+        } catch (err) {
+          showToast("Invalid backup JSON file");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const sortSelect = document.getElementById("sort-select");
+      const resetBtn = document.getElementById("reset-btn");
+      const bookmarkletAnchor = document.getElementById("bookmarklet-anchor");
+      const copyBookmarkletBtn = document.getElementById("copy-bookmarklet-btn");
+      const globalWaTextarea = document.getElementById("global-wa-template");
+      const cardsGrid = document.getElementById("cards-grid");
+
+      if (bookmarkletAnchor) {
+        bookmarkletAnchor.setAttribute("href", BOOKMARKLET_CODE);
+        bookmarkletAnchor.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Drag this button to your bookmarks bar, or tap Copy Bookmarklet");
+        });
+      }
+
+      if (copyBookmarkletBtn) {
+        copyBookmarkletBtn.addEventListener("click", () => {
+          copyTextToClipboard(BOOKMARKLET_CODE, "Copied Bookmarklet Code! Paste into a browser bookmark URL");
+        });
+      }
+
+      document.getElementById("btn-backup-json").addEventListener("click", downloadJsonBackup);
+      document.getElementById("input-restore-json").addEventListener("change", (e) => {
+        restoreJsonBackup(e.target.files[0]);
+        e.target.value = "";
+      });
+
+      globalWaTextarea.value = state.waTemplate;
+      globalWaTextarea.addEventListener("input", (e) => {
+        state.waTemplate = e.target.value;
+        const matched = WA_PRESETS.find((p) => p.text === state.waTemplate);
+        state.waPresetId = matched ? matched.id : "custom";
+        persistWaTemplate();
+        renderGlobalWaPresets();
+        renderCards();
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !state.search);
+        renderCards();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        searchInput.focus();
+        renderCards();
+      });
+
+      sortSelect.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderCards();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        state.search = "";
+        state.filter = "ALL";
+        state.sort = "sno";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        sortSelect.value = "sno";
+        renderFilterChips();
+        renderCards();
+      });
+
+      document.getElementById("btn-copy-summary").addEventListener("click", copyFormattedSummary);
+      document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+
+      // Modal events
+      document.getElementById("wa-modal-close").addEventListener("click", closeWaModal);
+      document.getElementById("wa-modal").addEventListener("click", (e) => {
+        if (e.target.id === "wa-modal") closeWaModal();
+      });
+      document.getElementById("wa-modal-text").addEventListener("input", updateModalSendLink);
+      document.getElementById("wa-modal-copy").addEventListener("click", () => {
+        copyTextToClipboard(document.getElementById("wa-modal-text").value, "Copied custom WhatsApp message");
+      });
+
+      // Delegated events inside cards grid
+      cardsGrid.addEventListener("click", (e) => {
+        const admBtn = e.target.closest("[data-toggle-admission-fno]");
+        if (admBtn) {
+          toggleAdmissionDone(admBtn.dataset.toggleAdmissionFno);
+          return;
+        }
+
+        const prioBtn = e.target.closest("[data-set-priority-fno]");
+        if (prioBtn) {
+          toggleFollowupPriority(prioBtn.dataset.setPriorityFno, prioBtn.dataset.setPriorityVal);
+          return;
+        }
+
+        const copyDetailsBtn = e.target.closest("[data-copy-details-fno]");
+        if (copyDetailsBtn) {
+          copyBasicStudentDetails(copyDetailsBtn.dataset.copyDetailsFno);
+          return;
+        }
+
+        const toggleRoleBtn = e.target.closest("[data-toggle-role-fno]");
+        if (toggleRoleBtn) {
+          toggleRolePicker(toggleRoleBtn.dataset.toggleRoleFno, toggleRoleBtn.dataset.toggleRoleLabel);
+          return;
+        }
+
+        const setRoleBtn = e.target.closest("[data-set-role-fno]");
+        if (setRoleBtn) {
+          setPhoneRole(setRoleBtn.dataset.setRoleFno, setRoleBtn.dataset.setRoleLabel, setRoleBtn.dataset.setRoleVal);
+          return;
+        }
+
+        const noWaBtn = e.target.closest("[data-toggle-nowa-fno]");
+        if (noWaBtn) {
+          toggleNoWa(noWaBtn.dataset.toggleNowaFno, noWaBtn.dataset.toggleNowaPhone);
+          return;
+        }
+
+        const copyPhoneBtn = e.target.closest("[data-copy-phone]");
+        if (copyPhoneBtn) {
+          const num = copyPhoneBtn.dataset.copyPhone;
+          copyTextToClipboard(num, `Copied ${num}`);
+          return;
+        }
+
+        const copyFnoBtn = e.target.closest("[data-copy-fno]");
+        if (copyFnoBtn) {
+          const fno = copyFnoBtn.dataset.copyFno;
+          copyTextToClipboard(fno, `Copied Fno ${fno}`);
+          return;
+        }
+
+        const astraBtn = e.target.closest("[data-astra-fno]");
+        if (astraBtn) {
+          launchPerformanceReport(astraBtn.dataset.astraFno, astraBtn.dataset.astraName);
+          return;
+        }
+
+        const keepBtn = e.target.closest("[data-keep-fno]");
+        if (keepBtn) {
+          launchGoogleKeepNote(keepBtn.dataset.keepFno);
+          return;
+        }
+
+        const customWaBtn = e.target.closest("[data-custom-wa-fno]");
+        if (customWaBtn) {
+          openWaModal(customWaBtn.dataset.customWaFno, customWaBtn.dataset.customWaPhone, customWaBtn.dataset.customWaLabel);
+          return;
+        }
+
+        const addPhoneBtn = e.target.closest("[data-add-phone-fno]");
+        if (addPhoneBtn) {
+          toggleAddPhoneForm(addPhoneBtn.dataset.addPhoneFno);
+          return;
+        }
+
+        const savePhoneBtn = e.target.closest("[data-save-phone-fno]");
+        if (savePhoneBtn) {
+          saveNewPhone(savePhoneBtn.dataset.savePhoneFno);
+          return;
+        }
+
+        const cancelPhoneBtn = e.target.closest("[data-cancel-phone-fno]");
+        if (cancelPhoneBtn) {
+          toggleAddPhoneForm(cancelPhoneBtn.dataset.cancelPhoneFno);
+          return;
+        }
+
+        const removePhoneBtn = e.target.closest("[data-remove-phone-fno]");
+        if (removePhoneBtn) {
+          removeExtraPhone(removePhoneBtn.dataset.removePhoneFno, removePhoneBtn.dataset.removePhoneNum);
+          return;
+        }
+
+        const tagBtn = e.target.closest("[data-tag-fno]");
+        if (tagBtn) {
+          toggleQuickTag(tagBtn.dataset.tagFno, tagBtn.dataset.tagName);
+          return;
+        }
+
+        const clearNoteBtn = e.target.closest("[data-clear-note-fno]");
+        if (clearNoteBtn) {
+          clearStudentNote(clearNoteBtn.dataset.clearNoteFno, clearNoteBtn.dataset.clearNoteName);
+          return;
+        }
+      });
+
+      cardsGrid.addEventListener("input", (e) => {
+        const noteInput = e.target.closest("[data-note-fno]");
+        if (noteInput) {
+          handleNoteInput(noteInput.dataset.noteFno, noteInput);
+        }
+      });
+
+      cardsGrid.addEventListener("keydown", (e) => {
+        const phoneInp = e.target.closest("[data-new-phone-fno]");
+        if (phoneInp && e.key === "Enter") {
+          e.preventDefault();
+          saveNewPhone(phoneInp.dataset.newPhoneFno);
+        }
+      });
+
+      // GitHub Sync Modal & Auto-Pull Wiring
+      document.getElementById("btn-gh-sync").addEventListener("click", openGhModal);
+      document.getElementById("gh-modal-close").addEventListener("click", closeGhModal);
+      document.getElementById("gh-modal").addEventListener("click", (e) => {
+        if (e.target.id === "gh-modal") closeGhModal();
+      });
+
+      document.getElementById("gh-toggle-token").addEventListener("click", (e) => {
+        const inp = document.getElementById("gh-token");
+        const isPwd = inp.type === "password";
+        inp.type = isPwd ? "text" : "password";
+        e.target.textContent = isPwd ? "Hide" : "Show";
+      });
+
+      document.getElementById("gh-btn-save").addEventListener("click", async () => {
+        const owner = document.getElementById("gh-owner").value.trim();
+        const repo = document.getElementById("gh-repo").value.trim();
+        const branch = document.getElementById("gh-branch").value.trim() || "main";
+        const path = document.getElementById("gh-path").value.trim() || "mentees-data.json";
+        const token = document.getElementById("gh-token").value.trim();
+
+        if (!owner || !repo || !token) {
+          showToast("Please enter GitHub Username, Repo Name, and Token");
+          return;
+        }
+        ghConfig = { owner, repo, branch, path, token };
+        ghFileSha = null;
+        try { localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig)); } catch (e) {}
+        closeGhModal();
+        await pullFromGitHub({ force: false, silent: false });
+      });
+
+      document.getElementById("gh-btn-pull").addEventListener("click", async () => {
+        if (!isGhConfigured()) {
+          showToast("Save GitHub settings first");
+          return;
+        }
+        closeGhModal();
+        await pullFromGitHub({ force: true, silent: false });
+      });
+
+      document.getElementById("gh-btn-push").addEventListener("click", async () => {
+        if (!isGhConfigured()) {
+          showToast("Save GitHub settings first");
+          return;
+        }
+        state.updatedAt = new Date().toISOString();
+        try { localStorage.setItem(UPDATED_AT_KEY, state.updatedAt); } catch (e) {}
+        closeGhModal();
+        await pushToGitHub({ silent: false });
+      });
+
+      document.getElementById("gh-btn-disconnect").addEventListener("click", () => {
+        ghConfig = { owner: "", repo: "", branch: "main", path: "mentees-data.json", token: "" };
+        ghFileSha = null;
+        ghLastSyncedAt = null;
+        try { localStorage.removeItem(GH_CONFIG_KEY); } catch (e) {}
+        const box = document.getElementById("gh-last-sync-box");
+        if (box) box.classList.add("hidden");
+        setGhStatusUI("unconfigured", "Disconnected — data stays local in this browser");
+        closeGhModal();
+        showToast("Disconnected GitHub Sync");
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && isGhConfigured() && !ghSyncInFlight) {
+          pullFromGitHub({ force: false, silent: true });
+        }
+      });
+
+      updateAdmissionSummaryBadge();
+      renderGlobalWaPresets();
+      renderFilterChips();
+      renderCards();
+
+      if (isGhConfigured()) {
+        pullFromGitHub({ force: false, silent: true });
+      } else {
+        setGhStatusUI("unconfigured", "Configure GitHub repo & token to enable auto-sync");
+      }
+    });
+  </script>
+</body>
+</html>
