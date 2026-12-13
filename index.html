@@ -179,12 +179,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="fee-calc-btn" type="button" title="Open Calculator" aria-label="Open Calculator" class="min-h-[40px] px-2.5 inline-flex items-center justify-center gap-1 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-xs font-bold transition active:scale-95">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-          <span class="hidden sm:inline">Calc</span>
-        </button>
         <button id="fee-zoom-out" type="button" title="Zoom Out" aria-label="Zoom Out" class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl bg-[#191919] hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-sm font-bold transition">
           &minus;
         </button>
@@ -193,12 +187,6 @@
         </button>
         <button id="fee-zoom-in" type="button" title="Zoom In" aria-label="Zoom In" class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl bg-[#191919] hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-sm font-bold transition">
           +
-        </button>
-        <button id="fee-rotate-btn" type="button" title="Rotate 90° clockwise" aria-label="Rotate 90 degrees" class="min-h-[40px] px-2.5 inline-flex items-center justify-center gap-1 rounded-xl bg-[#191919] hover:bg-neutral-800 text-amber-300 border border-neutral-700 text-xs font-semibold transition active:scale-95">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9" />
-          </svg>
-          <span>Rotate</span>
         </button>
         <button id="fee-refresh-btn" type="button" title="Re-fetch fee.jpg from repository" aria-label="Refresh Fee Chart" class="min-h-[40px] px-2.5 inline-flex items-center justify-center gap-1 rounded-xl bg-[#191919] hover:bg-neutral-800 text-sky-300 border border-neutral-700 text-xs font-semibold transition">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -238,76 +226,7 @@
 
       <!-- Loaded Image -->
       <div id="fee-image-wrapper" class="hidden transition-all duration-150 origin-top" style="width: 100%; max-width: 920px;">
-        <img id="fee-image" src="" alt="Allen Course Fee Structure (fee.jpg)" style="image-orientation: from-image;" class="w-full h-auto rounded-xl border border-neutral-700 shadow-2xl select-none" />
-      </div>
-    </div>
-  </div>
-
-  
-  <!-- Quick Fee & Discount Calculator Modal (+ Android Calculator Launcher) -->
-  <div id="calc-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
-    <div class="w-full sm:max-w-sm bg-[#262626] border border-neutral-700 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 border-b border-neutral-800 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <h3 id="calc-modal-title" class="text-sm sm:text-base font-extrabold text-[#FFFDD0] truncate">Calculator</h3>
-          <p class="text-[11px] text-neutral-400 truncate">Quick math or launch Android Calculator</p>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-launch-android-calc" type="button" title="Open Android Calculator app" class="min-h-[38px] px-2.5 inline-flex items-center justify-center gap-1 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-bold transition active:scale-95">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-            <span>Android App</span>
-          </button>
-          <button id="calc-modal-close" type="button" aria-label="Close Calculator" class="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl bg-[#191919] text-neutral-400 hover:text-white border border-neutral-700">
-            <span class="text-lg font-bold leading-none">&times;</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="p-3.5 space-y-2.5 bg-[#191919]">
-        <!-- Display -->
-        <div class="bg-[#262626] border border-neutral-800 rounded-xl px-3.5 py-2.5 text-right space-y-1">
-          <div id="calc-expr" class="text-xs font-mono text-neutral-400 min-h-[18px] truncate"></div>
-          <div id="calc-display" class="text-2xl sm:text-3xl font-extrabold font-mono text-[#FFFDD0] tracking-tight overflow-x-auto no-scrollbar">0</div>
-        </div>
-
-        <!-- Quick Discount % Helper Bar -->
-        <div class="flex items-center gap-1.5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 shrink-0">Less %:</span>
-          <button type="button" data-calc-disc="10" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-10%</button>
-          <button type="button" data-calc-disc="15" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-15%</button>
-          <button type="button" data-calc-disc="20" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-20%</button>
-          <button type="button" data-calc-disc="25" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-25%</button>
-        </div>
-
-        <!-- Keypad -->
-        <div id="calc-keypad" class="grid grid-cols-4 gap-1.5 select-none">
-          <button type="button" data-calc-act="clear" class="min-h-[46px] rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 text-sm font-extrabold transition active:scale-95">C</button>
-          <button type="button" data-calc-act="back" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-amber-300 border border-neutral-700 text-sm font-bold transition active:scale-95">&larr;</button>
-          <button type="button" data-calc-op="%" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-sm font-extrabold transition active:scale-95">%</button>
-          <button type="button" data-calc-op="/" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&divide;</button>
-
-          <button type="button" data-calc-num="7" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">7</button>
-          <button type="button" data-calc-num="8" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">8</button>
-          <button type="button" data-calc-num="9" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">9</button>
-          <button type="button" data-calc-op="*" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&times;</button>
-
-          <button type="button" data-calc-num="4" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">4</button>
-          <button type="button" data-calc-num="5" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">5</button>
-          <button type="button" data-calc-num="6" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">6</button>
-          <button type="button" data-calc-op="-" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&minus;</button>
-
-          <button type="button" data-calc-num="1" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">1</button>
-          <button type="button" data-calc-num="2" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">2</button>
-          <button type="button" data-calc-num="3" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">3</button>
-          <button type="button" data-calc-op="+" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">+</button>
-
-          <button type="button" data-calc-num="00" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-sm font-bold transition active:scale-95">00</button>
-          <button type="button" data-calc-num="0" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">0</button>
-          <button type="button" data-calc-num="." class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-extrabold transition active:scale-95">.</button>
-          <button type="button" data-calc-act="equals" class="min-h-[46px] rounded-xl bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] text-base font-extrabold shadow-sm transition active:scale-95">=</button>
-        </div>
+        <img id="fee-image" src="" alt="Allen Course Fee Structure (fee.jpg)" class="w-full h-auto rounded-xl border border-neutral-700 shadow-2xl select-none" />
       </div>
     </div>
   </div>
@@ -343,12 +262,6 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             <span class="truncate">Fee Chart</span>
-          </button>
-          <button id="btn-main-calc" type="button" title="Open Calculator" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-500/35 transition active:scale-[0.98]">
-            <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-            <span class="truncate">Calculator</span>
           </button>
           <button id="btn-gh-sync" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#262626] hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition active:scale-[0.98]">
             <span id="gh-sync-dot" class="w-2 h-2 rounded-full bg-neutral-500 shrink-0"></span>
@@ -2633,16 +2546,8 @@
 
 
       // Fee Chart (fee.jpg) Fetch & Viewer Logic
-      const FEE_ROTATION_KEY = "nurture_mentees_26_27_fee_rotation_v1";
-      let feeRawObjectUrl = null;
-      let feeDisplayObjectUrl = null;
+      let feeObjectUrl = null;
       let feeZoomPct = 100;
-      let feeRotationDeg = 0;
-
-      try {
-        const savedRot = parseInt(localStorage.getItem(FEE_ROTATION_KEY) || "0", 10);
-        if ([0, 90, 180, 270].includes(savedRot)) feeRotationDeg = savedRot;
-      } catch (e) {}
 
       function applyFeeZoom() {
         const wrapper = document.getElementById("fee-image-wrapper");
@@ -2658,37 +2563,6 @@
         }
       }
 
-      function renderRotatedFeeImage() {
-        const imgEl = document.getElementById("fee-image");
-        if (!feeRawObjectUrl || !imgEl) return;
-
-        if (feeRotationDeg === 0) {
-          imgEl.src = feeRawObjectUrl;
-          return;
-        }
-
-        const baseImg = new Image();
-        baseImg.onload = () => {
-          const canvas = document.createElement("canvas");
-          const ctx = canvas.getContext("2d");
-          const swap = feeRotationDeg === 90 || feeRotationDeg === 270;
-          canvas.width = swap ? baseImg.naturalHeight : baseImg.naturalWidth;
-          canvas.height = swap ? baseImg.naturalWidth : baseImg.naturalHeight;
-
-          ctx.translate(canvas.width / 2, canvas.height / 2);
-          ctx.rotate((feeRotationDeg * Math.PI) / 180);
-          ctx.drawImage(baseImg, -baseImg.naturalWidth / 2, -baseImg.naturalHeight / 2);
-
-          canvas.toBlob((rotatedBlob) => {
-            if (!rotatedBlob) return;
-            if (feeDisplayObjectUrl) URL.revokeObjectURL(feeDisplayObjectUrl);
-            feeDisplayObjectUrl = URL.createObjectURL(rotatedBlob);
-            imgEl.src = feeDisplayObjectUrl;
-          }, "image/jpeg", 0.92);
-        };
-        baseImg.src = feeRawObjectUrl;
-      }
-
       async function loadFeeImage(forceRefresh = false) {
         const loadingEl = document.getElementById("fee-loading");
         const errorEl = document.getElementById("fee-error");
@@ -2697,7 +2571,7 @@
         const imgEl = document.getElementById("fee-image");
         const statusEl = document.getElementById("fee-modal-status");
 
-        if (feeRawObjectUrl && !forceRefresh && imgEl.getAttribute("src")) {
+        if (feeObjectUrl && !forceRefresh && imgEl.getAttribute("src")) {
           loadingEl.classList.add("hidden");
           errorEl.classList.add("hidden");
           wrapperEl.classList.remove("hidden");
@@ -2710,151 +2584,94 @@
         if (statusEl) statusEl.textContent = "Fetching fee.jpg...";
 
         try {
-          let arrayBuf = null;
+          let blob = null;
           let sourceLabel = "";
 
           // 1. Try GitHub API first if configured (supports both Private & Public repos + local file://)
-    
-      // Calculator & Android Calculator Intent Launcher Logic
-      let calcCurrent = "0";
-      let calcPrev = null;
-      let calcOp = null;
-      let calcResetNext = false;
-
-      function updateCalcUI() {
-        const disp = document.getElementById("calc-display");
-        const expr = document.getElementById("calc-expr");
-        if (disp) disp.textContent = calcCurrent;
-        if (expr) {
-          const opSymbol = calcOp === "*" ? "×" : calcOp === "/" ? "÷" : calcOp === "-" ? "−" : (calcOp || "");
-          expr.textContent = calcPrev !== null && calcOp ? `${calcPrev} ${opSymbol}` : "";
-        }
-      }
-
-      function computeCalc(a, b, op) {
-        if (op === "+") return a + b;
-        if (op === "-") return a - b;
-        if (op === "*") return a * b;
-        if (op === "/") return b === 0 ? NaN : a / b;
-        if (op === "%") return (a * b) / 100;
-        return b;
-      }
-
-      function formatCalcNumber(num) {
-        if (!Number.isFinite(num)) return "Error";
-        return String(Math.round(num * 10000) / 10000);
-      }
-
-      function launchAndroidCalculatorApp() {
-        const isAndroid = /Android/i.test(navigator.userAgent || "");
-        if (!isAndroid) {
-          showToast("Android Calculator intent works on Android phones — use built-in calculator below");
-          return;
-        }
-        // Standard Android Calculator Category Intent URI
-        const intentUri = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_CALCULATOR;end";
-        window.location.href = intentUri;
-      }
-
-      function openCalcModal() {
-        updateCalcUI();
-        document.getElementById("calc-modal").classList.remove("hidden");
-      }
-
-      function closeCalcModal() {
-        document.getElementById("calc-modal").classList.add("hidden");
-      }
-
-      document.getElementById("btn-main-calc").addEventListener("click", openCalcModal);
-      document.getElementById("fee-calc-btn").addEventListener("click", openCalcModal);
-      document.getElementById("calc-modal-close").addEventListener("click", closeCalcModal);
-      document.getElementById("btn-launch-android-calc").addEventListener("click", launchAndroidCalculatorApp);
-      document.getElementById("calc-modal").addEventListener("click", (e) => {
-        if (e.target.id === "calc-modal") closeCalcModal();
-      });
-
-      document.querySelectorAll("[data-calc-disc]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const pct = parseFloat(btn.dataset.calcDisc);
-          const val = parseFloat(calcCurrent);
-          if (!Number.isFinite(val)) return;
-          const discounted = val * (1 - pct / 100);
-          calcCurrent = formatCalcNumber(discounted);
-          calcPrev = null;
-          calcOp = null;
-          calcResetNext = true;
-          updateCalcUI();
-          showToast(`Applied ${pct}% discount`);
-        });
-      });
-
-      document.getElementById("calc-keypad").addEventListener("click", (e) => {
-        const numBtn = e.target.closest("[data-calc-num]");
-        if (numBtn) {
-          const digit = numBtn.dataset.calcNum;
-          if (calcResetNext || calcCurrent === "Error") {
-            calcCurrent = digit === "." ? "0." : (digit === "00" ? "0" : digit);
-            calcResetNext = false;
-          } else if (digit === ".") {
-            if (!calcCurrent.includes(".")) calcCurrent += ".";
-          } else if (calcCurrent === "0") {
-            calcCurrent = digit === "00" ? "0" : digit;
-          } else {
-            calcCurrent += digit;
-          }
-          updateCalcUI();
-          return;
-        }
-
-        const opBtn = e.target.closest("[data-calc-op]");
-        if (opBtn) {
-          const nextOp = opBtn.dataset.calcOp;
-          const val = parseFloat(calcCurrent);
-          if (calcPrev !== null && calcOp && !calcResetNext) {
-            const res = computeCalc(calcPrev, val, calcOp);
-            calcCurrent = formatCalcNumber(res);
-            calcPrev = Number.isFinite(res) ? res : null;
-          } else {
-            calcPrev = Number.isFinite(val) ? val : 0;
-          }
-          calcOp = nextOp;
-          calcResetNext = true;
-          updateCalcUI();
-          return;
-        }
-
-        const actBtn = e.target.closest("[data-calc-act]");
-        if (actBtn) {
-          const act = actBtn.dataset.calcAct;
-          if (act === "clear") {
-            calcCurrent = "0";
-            calcPrev = null;
-            calcOp = null;
-            calcResetNext = false;
-          } else if (act === "back") {
-            if (calcResetNext || calcCurrent === "Error") {
-              calcCurrent = "0";
-              calcResetNext = false;
-            } else {
-              calcCurrent = calcCurrent.length > 1 ? calcCurrent.slice(0, -1) : "0";
-            }
-          } else if (act === "equals") {
-            if (calcPrev !== null && calcOp) {
-              const val = parseFloat(calcCurrent);
-              const res = computeCalc(calcPrev, val, calcOp);
-              calcCurrent = formatCalcNumber(res);
-              calcPrev = null;
-              calcOp = null;
-              calcResetNext = true;
+          if (isGhConfigured()) {
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/fee.jpg?ref=${encodeURIComponent(ghConfig.branch || "main")}&_t=${Date.now()}`;
+            const res = await fetch(apiUrl, {
+              headers: {
+                "Authorization": `Bearer ${ghConfig.token}`,
+                "Accept": "application/vnd.github.raw+json"
+              }
+            });
+            if (res.ok) {
+              blob = await res.blob();
+              sourceLabel = `Loaded from ${ghConfig.owner}/${ghConfig.repo}`;
             }
           }
-          updateCalcUI();
+
+          // 2. Fallback to relative ./fee.jpg (for GitHub Pages or same-folder local file)
+          if (!blob && window.location.protocol !== "file:") {
+            const relRes = await fetch(`./fee.jpg?_t=${Date.now()}`);
+            if (relRes.ok) {
+              blob = await relRes.blob();
+              sourceLabel = "Loaded from hosted repository";
+            }
+          }
+
+          if (!blob) {
+            throw new Error("File 'fee.jpg' was not found in the repository root.");
+          }
+
+          if (feeObjectUrl) {
+            URL.revokeObjectURL(feeObjectUrl);
+          }
+          feeObjectUrl = URL.createObjectURL(blob);
+          imgEl.src = feeObjectUrl;
+          feeZoomPct = 100;
+          applyFeeZoom();
+
+          loadingEl.classList.add("hidden");
+          wrapperEl.classList.remove("hidden");
+          if (statusEl) statusEl.textContent = sourceLabel;
+        } catch (err) {
+          loadingEl.classList.add("hidden");
+          errorEl.classList.remove("hidden");
+          if (errorMsgEl) {
+            errorMsgEl.textContent = `${err.message} Upload 'fee.jpg' to your repository root and tap Try Again.`;
+          }
+          if (statusEl) statusEl.textContent = "fee.jpg not found";
         }
+      }
+
+      function openFeeModal() {
+        document.getElementById("fee-modal").classList.remove("hidden");
+        loadFeeImage(false);
+      }
+
+      function closeFeeModal() {
+        document.getElementById("fee-modal").classList.add("hidden");
+      }
+
+      document.getElementById("btn-fee-chart").addEventListener("click", openFeeModal);
+      document.getElementById("fee-modal-back").addEventListener("click", closeFeeModal);
+      document.getElementById("fee-modal-close").addEventListener("click", closeFeeModal);
+      document.getElementById("fee-error-back").addEventListener("click", closeFeeModal);
+      document.getElementById("fee-error-retry").addEventListener("click", () => loadFeeImage(true));
+      document.getElementById("fee-refresh-btn").addEventListener("click", () => loadFeeImage(true));
+
+      document.getElementById("fee-zoom-in").addEventListener("click", () => {
+        feeZoomPct = Math.min(250, feeZoomPct + 25);
+        applyFeeZoom();
+      });
+      document.getElementById("fee-zoom-out").addEventListener("click", () => {
+        feeZoomPct = Math.max(50, feeZoomPct - 25);
+        applyFeeZoom();
+      });
+      document.getElementById("fee-zoom-reset").addEventListener("click", () => {
+        feeZoomPct = 100;
+        applyFeeZoom();
+      });
+
+      document.getElementById("fee-viewport").addEventListener("click", (e) => {
+        if (e.target.id === "fee-viewport") closeFeeModal();
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !document.getElementById("calc-modal").classList.contains("hidden")) {
-          closeCalcModal();
+        if (e.key === "Escape" && !document.getElementById("fee-modal").classList.contains("hidden")) {
+          closeFeeModal();
         }
       });
 
