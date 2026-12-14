@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Course Fee &amp; Discount Calculator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#1e1e1e',
+            surface: '#262626',
+            surfaceAlt: '#191919',
+            cream: '#FFFDD0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media screen and (max-width: 640px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#1e1e1e] text-[#f5f5f0] font-sans antialiased selection:bg-[#FFFDD0]/25 selection:text-[#FFFDD0] min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#1e1e1e]/95 backdrop-blur-md border-b border-neutral-800 shadow-lg shadow-black/25">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#FFFDD0]/15 text-[#FFFDD0] border border-[#FFFDD0]/30">
+            Fee &amp; Scholarship Tool
+          </span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+            Indian Rupee (₹)
+          </span>
+        </div>
+        <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-[#FFFDD0] truncate">
+          Fee &amp; Discount Calculator + Slab Table
+        </h1>
+      </div>
+
+      <button id="btn-copy-table" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] shadow-sm transition active:scale-95 shrink-0">
+        Copy Table
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Layout: Calculator + 10%–30% Discount Table -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left Column: Interactive Calculator -->
+      <section aria-label="Calculator" class="lg:col-span-5 bg-[#262626] border border-neutral-700/80 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-neutral-800 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#FFFDD0]">Calculator</h2>
+            <p class="text-[11px] text-neutral-400">Base fee lock, custom % &amp; reverse % finder</p>
+          </div>
+          <button id="calc-undo-btn" type="button" title="Undo last calculator action" class="min-h-[34px] px-3 rounded-lg bg-neutral-800/70 text-neutral-500 opacity-40 border border-neutral-700 text-xs font-bold transition" disabled>
+            Undo
+          </button>
+        </div>
+
+        <div class="p-3.5 space-y-2.5 bg-[#191919]">
+          <!-- Stored Base Fee Bar -->
+          <div class="bg-[#262626] border border-neutral-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">Stored Base Fee</span>
+              <span id="calc-base-fee-label" class="text-xs sm:text-sm font-extrabold font-mono text-amber-300 truncate block">Not Set</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="calc-set-base-btn" type="button" title="Store current display value as Base Fee" class="min-h-[32px] px-2.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/35 text-[11px] font-bold transition active:scale-95">
+                Set Base
+              </button>
+              <button id="calc-use-base-btn" type="button" title="Load Base Fee to display" class="hidden min-h-[32px] px-2 rounded-lg bg-[#191919] hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-[11px] font-semibold transition active:scale-95">
+                Load
+              </button>
+              <button id="calc-clear-base-btn" type="button" title="Clear stored Base Fee" class="hidden min-h-[32px] px-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-bold transition active:scale-95">
+                &times;
+              </button>
+            </div>
+          </div>
+
+          <!-- Display -->
+          <div class="bg-[#262626] border border-neutral-800 rounded-xl px-3.5 py-2.5 text-right space-y-1">
+            <div id="calc-expr" class="text-xs font-mono text-neutral-400 min-h-[18px] truncate"></div>
+            <div id="calc-display" class="text-2xl sm:text-3xl font-extrabold font-mono text-[#FFFDD0] tracking-tight overflow-x-auto no-scrollbar">0</div>
+            <div id="calc-reverse-info" class="hidden text-[11px] font-semibold text-emerald-300 pt-0.5 border-t border-neutral-800/80 truncate"></div>
+          </div>
+
+          <!-- Quick Discount % Helper Bar -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 shrink-0">Less %:</span>
+            <button type="button" data-calc-disc="10" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-10%</button>
+            <button type="button" data-calc-disc="15" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-15%</button>
+            <button type="button" data-calc-disc="20" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-20%</button>
+            <button type="button" data-calc-disc="25" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-25%</button>
+          </div>
+
+          <!-- Custom Percentage & Reverse Discount % Row -->
+          <div class="grid grid-cols-12 gap-1.5 items-center">
+            <div class="col-span-7 flex items-center gap-1 bg-[#262626] border border-neutral-700 rounded-xl px-2 py-1 min-h-[38px]">
+              <input
+                id="calc-custom-pct-input"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                placeholder="Custom %"
+                class="w-full bg-transparent text-xs font-bold text-white placeholder-neutral-500 focus:outline-none"
+              />
+              <button
+                id="calc-apply-custom-pct-btn"
+                type="button"
+                class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35 text-[11px] font-extrabold transition active:scale-95"
+              >
+                Apply %
+              </button>
+            </div>
+            <button
+              id="calc-reverse-pct-btn"
+              type="button"
+              title="Enter target discounted fee on keypad, then tap Find % Off to calculate discount % from Base Fee"
+              class="col-span-5 min-h-[38px] px-2 py-1 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-500/40 text-[11px] font-extrabold transition active:scale-95"
+            >
+              Find % Off
+            </button>
+          </div>
+
+          <!-- Keypad -->
+          <div id="calc-keypad" class="grid grid-cols-4 gap-1.5 select-none">
+            <button type="button" data-calc-act="clear" class="min-h-[46px] rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 text-sm font-extrabold transition active:scale-95">C</button>
+            <button type="button" data-calc-act="back" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-amber-300 border border-neutral-700 text-sm font-bold transition active:scale-95">&larr;</button>
+            <button type="button" data-calc-op="%" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-sm font-extrabold transition active:scale-95">%</button>
+            <button type="button" data-calc-op="/" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&divide;</button>
+
+            <button type="button" data-calc-num="7" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">7</button>
+            <button type="button" data-calc-num="8" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">8</button>
+            <button type="button" data-calc-num="9" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">9</button>
+            <button type="button" data-calc-op="*" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&times;</button>
+
+            <button type="button" data-calc-num="4" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">4</button>
+            <button type="button" data-calc-num="5" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">5</button>
+            <button type="button" data-calc-num="6" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">6</button>
+            <button type="button" data-calc-op="-" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&minus;</button>
+
+            <button type="button" data-calc-num="1" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">1</button>
+            <button type="button" data-calc-num="2" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">2</button>
+            <button type="button" data-calc-num="3" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">3</button>
+            <button type="button" data-calc-op="+" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">+</button>
+
+            <button type="button" data-calc-num="00" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-sm font-bold transition active:scale-95">00</button>
+            <button type="button" data-calc-num="0" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">0</button>
+            <button type="button" data-calc-num="." class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-extrabold transition active:scale-95">.</button>
+            <button type="button" data-calc-act="equals" class="min-h-[46px] rounded-xl bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] text-base font-extrabold shadow-sm transition active:scale-95">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: 10% to 30% Fee Table Generator -->
+      <section aria-label="Discount Slab Table" class="lg:col-span-7 bg-[#262626] border border-neutral-700/80 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#FFFDD0]">Fee Chart (10% to 30%)</h2>
+            <p id="table-base-subtitle" class="text-[11px] text-neutral-400">Updates automatically from Stored Base Fee or current keypad number</p>
+          </div>
+
+          <!-- Step Selector (1%, 2%, 5%) -->
+          <div class="flex items-center gap-1.5 bg-[#191919] p-1 rounded-xl border border-neutral-800">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 px-1.5">Step:</span>
+            <button type="button" data-table-step="1" class="step-btn min-h-[32px] px-2.5 rounded-lg text-xs font-extrabold transition">1%</button>
+            <button type="button" data-table-step="2" class="step-btn min-h-[32px] px-2.5 rounded-lg text-xs font-extrabold transition">2%</button>
+            <button type="button" data-table-step="5" class="step-btn min-h-[32px] px-2.5 rounded-lg text-xs font-extrabold transition">5%</button>
+          </div>
+        </div>
+
+        <!-- Direct Table Base Fee Input (Synced with Calculator Base Fee) -->
+        <div class="px-4 py-2.5 bg-[#191919]/80 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <label for="table-base-input" class="text-xs font-bold text-neutral-300 whitespace-nowrap">Base Fee (₹):</label>
+            <input
+              id="table-base-input"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              placeholder="e.g. 146000"
+              class="w-full min-h-[38px] px-3 py-1 rounded-xl bg-[#262626] border border-neutral-700 text-sm font-mono font-bold text-[#FFFDD0] placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FFFDD0]/40 focus:border-[#FFFDD0]"
+            />
+          </div>
+          <span id="table-row-count" class="text-[11px] font-semibold text-neutral-400"></span>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 bg-[#191919] border-b border-neutral-800 z-10">
+              <tr>
+                <th class="py-2.5 px-3.5 text-[11px] font-extrabold uppercase tracking-wider text-neutral-400">Discount</th>
+                <th class="py-2.5 px-3.5 text-[11px] font-extrabold uppercase tracking-wider text-rose-300 text-right">Less Amount</th>
+                <th class="py-2.5 px-3.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFFDD0] text-right">Net Payable Fee</th>
+                <th class="py-2.5 px-3 text-[11px] font-extrabold uppercase tracking-wider text-neutral-400 text-right w-16">Action</th>
+              </tr>
+            </thead>
+            <tbody id="fee-table-body" class="divide-y divide-neutral-800/80 text-xs sm:text-sm font-mono"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const CALC_BASE_FEE_KEY = "standalone_fee_calc_base_fee_v1";
+    const TABLE_STEP_KEY = "standalone_fee_calc_table_step_v1";
+
+    let calcCurrent = "0";
+    let calcPrev = null;
+    let calcOp = null;
+    let calcResetNext = false;
+    let calcBaseFee = null;
+    let calcReverseSummary = "";
+    let calcHistory = [];
+    let tableStep = 1;
+
+    try {
+      const savedBase = parseFloat(localStorage.getItem(CALC_BASE_FEE_KEY) || "");
+      if (Number.isFinite(savedBase) && savedBase > 0) {
+        calcBaseFee = savedBase;
+        calcCurrent = String(savedBase);
+      }
+      const savedStep = parseInt(localStorage.getItem(TABLE_STEP_KEY) || "1", 10);
+      if ([1, 2, 5].includes(savedStep)) tableStep = savedStep;
+    } catch (e) {}
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl bg-[#262626] text-[#FFFDD0] text-xs sm:text-sm font-semibold border border-[#FFFDD0]/35 shadow-2xl transform transition-all duration-200 translate-y-2 opacity-0 max-w-md";
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span class="break-words">${String(message).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.remove(), 220);
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, toastMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) {
+          if (toastMsg) showToast(toastMsg);
+          return;
+        }
+      } catch (e) {}
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => { if (toastMsg) showToast(toastMsg); })
+          .catch(() => showToast("Unable to copy automatically"));
+      } else {
+        showToast("Unable to copy automatically");
+      }
+    }
+
+    function pushCalcUndoSnapshot() {
+      const customInput = document.getElementById("calc-custom-pct-input");
+      calcHistory.push({
+        current: calcCurrent,
+        prev: calcPrev,
+        op: calcOp,
+        resetNext: calcResetNext,
+        baseFee: calcBaseFee,
+        reverseSummary: calcReverseSummary,
+        customPctVal: customInput ? customInput.value : ""
+      });
+      if (calcHistory.length > 30) calcHistory.shift();
+    }
+
+    function undoCalcAction() {
+      if (!calcHistory.length) {
+        showToast("Nothing to undo");
+        return;
+      }
+      const snap = calcHistory.pop();
+      calcCurrent = snap.current;
+      calcPrev = snap.prev;
+      calcOp = snap.op;
+      calcResetNext = snap.resetNext;
+      calcBaseFee = snap.baseFee;
+      calcReverseSummary = snap.reverseSummary;
+      const customInput = document.getElementById("calc-custom-pct-input");
+      if (customInput) customInput.value = snap.customPctVal;
+      persistCalcBaseFee();
+      updateCalcUI();
+      showToast("Undid last step");
+    }
+
+    function formatIndianNumberString(rawStr) {
+      if (!rawStr || rawStr === "Error" || rawStr === "NaN" || rawStr === "Infinity" || rawStr === "-Infinity") {
+        return rawStr || "0";
+      }
+      const isNeg = rawStr.startsWith("-");
+      const unsigned = isNeg ? rawStr.slice(1) : rawStr;
+      const parts = unsigned.split(".");
+      const intPart = parts[0] || "0";
+      const decPart = parts.length > 1 ? "." + parts[1] : "";
+
+      let formattedInt = intPart;
+      if (intPart.length > 3) {
+        const lastThree = intPart.slice(-3);
+        const rest = intPart.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+        formattedInt = `${rest},${lastThree}`;
+      }
+      return `${isNeg ? "-" : ""}${formattedInt}${decPart}`;
+    }
+
+    function formatIndianNumber(num) {
+      if (!Number.isFinite(num)) return "Error";
+      const rounded = Math.round(num * 100) / 100;
+      return formatIndianNumberString(String(rounded));
+    }
+
+    function persistCalcBaseFee() {
+      try {
+        if (calcBaseFee !== null && Number.isFinite(calcBaseFee)) {
+          localStorage.setItem(CALC_BASE_FEE_KEY, String(calcBaseFee));
+        } else {
+          localStorage.removeItem(CALC_BASE_FEE_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function setStoredBaseFee(val, silent = false) {
+      if (!Number.isFinite(val) || val <= 0) {
+        if (!silent) showToast("Enter a valid positive amount first");
+        return false;
+      }
+      calcBaseFee = Math.round(val * 100) / 100;
+      persistCalcBaseFee();
+      updateCalcUI();
+      if (!silent) showToast(`Base fee stored: ₹${formatIndianNumber(calcBaseFee)}`);
+      return true;
+    }
+
+    function getEffectiveTableBaseFee() {
+      if (calcBaseFee !== null && Number.isFinite(calcBaseFee) && calcBaseFee > 0) {
+        return calcBaseFee;
+      }
+      const displayed = parseFloat(calcCurrent);
+      if (Number.isFinite(displayed) && displayed > 0) {
+        return Math.round(displayed * 100) / 100;
+      }
+      return null;
+    }
+
+    function renderDiscountTable() {
+      const tbody = document.getElementById("fee-table-body");
+      const subtitle = document.getElementById("table-base-subtitle");
+      const rowCountEl = document.getElementById("table-row-count");
+      const tableInput = document.getElementById("table-base-input");
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        const stepVal = parseInt(btn.dataset.tableStep, 10);
+        const active = stepVal === tableStep;
+        btn.className = active
+          ? "step-btn min-h-[32px] px-2.5 rounded-lg text-xs font-extrabold transition bg-[#FFFDD0] text-[#1e1e1e] shadow-sm"
+          : "step-btn min-h-[32px] px-2.5 rounded-lg text-xs font-bold transition text-neutral-300 hover:text-white";
+      });
+
+      const base = getEffectiveTableBaseFee();
+      if (tableInput && document.activeElement !== tableInput) {
+        tableInput.value = base !== null ? String(base) : "";
+      }
+
+      if (base === null) {
+        if (subtitle) subtitle.textContent = "Enter a Base Fee to generate the 10%–30% fee schedule";
+        if (rowCountEl) rowCountEl.textContent = "0 slabs";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-10 px-4 text-center font-sans text-xs sm:text-sm text-neutral-400">
+              Type a fee on the calculator keypad (or in the Base Fee box above) to view discounted fees from <strong class="text-[#FFFDD0]">10% to 30%</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const sourceNote = calcBaseFee !== null ? "Locked Base Fee" : "Live Keypad Value";
+      if (subtitle) {
+        subtitle.textContent = `${sourceNote}: ₹${formatIndianNumber(base)} • Steps of ${tableStep}%`;
+      }
+
+      const rows = [];
+      for (let pct = 10; pct <= 30; pct += tableStep) {
+        const discountAmt = Math.round((base * pct) / 100 * 100) / 100;
+        const netFee = Math.round((base - discountAmt) * 100) / 100;
+        const isMilestone = pct % 5 === 0;
+        rows.push({ pct, discountAmt, netFee, isMilestone });
+      }
+
+      if (rowCountEl) rowCountEl.textContent = `${rows.length} slabs (10%–30%)`;
+
+      tbody.innerHTML = rows.map((r) => `
+        <tr class="${r.isMilestone ? "bg-[#191919]/55" : "hover:bg-[#191919]/35"} transition-colors">
+          <td class="py-2.5 px-3.5 font-extrabold ${r.isMilestone ? "text-emerald-300" : "text-neutral-200"}">
+            ${r.pct}%
+          </td>
+          <td class="py-2.5 px-3.5 text-right text-rose-300/90">
+            &minus; ₹${formatIndianNumber(r.discountAmt)}
+          </td>
+          <td class="py-2.5 px-3.5 text-right font-extrabold text-[#FFFDD0]">
+            ₹${formatIndianNumber(r.netFee)}
+          </td>
+          <td class="py-2 px-3 text-right">
+            <button
+              type="button"
+              data-load-net="${r.netFee}"
+              data-load-pct="${r.pct}"
+              title="Load ₹${formatIndianNumber(r.netFee)} into calculator"
+              class="min-h-[30px] px-2 py-0.5 rounded-lg bg-[#191919] hover:bg-neutral-700 text-sky-300 border border-neutral-700 font-sans text-[11px] font-bold transition active:scale-95"
+            >
+              Use
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateCalcUI() {
+      const disp = document.getElementById("calc-display");
+      const expr = document.getElementById("calc-expr");
+      const baseLabel = document.getElementById("calc-base-fee-label");
+      const useBaseBtn = document.getElementById("calc-use-base-btn");
+      const clearBaseBtn = document.getElementById("calc-clear-base-btn");
+      const undoBtn = document.getElementById("calc-undo-btn");
+      const revInfo = document.getElementById("calc-reverse-info");
+
+      if (undoBtn) {
+        const hasUndo = calcHistory.length > 0;
+        undoBtn.disabled = !hasUndo;
+        undoBtn.className = hasUndo
+          ? "min-h-[34px] px-3 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-500/35 text-xs font-bold transition active:scale-95"
+          : "min-h-[34px] px-3 rounded-lg bg-neutral-800/70 text-neutral-500 opacity-40 border border-neutral-700 text-xs font-bold transition";
+      }
+
+      if (disp) disp.textContent = formatIndianNumberString(calcCurrent);
+      if (expr) {
+        const opSymbol = calcOp === "*" ? "×" : calcOp === "/" ? "÷" : calcOp === "-" ? "−" : (calcOp || "");
+        expr.textContent = calcPrev !== null && calcOp ? `${formatIndianNumber(calcPrev)} ${opSymbol}` : "";
+      }
+
+      if (baseLabel) {
+        if (calcBaseFee !== null && Number.isFinite(calcBaseFee)) {
+          baseLabel.textContent = `₹ ${formatIndianNumber(calcBaseFee)}`;
+          if (useBaseBtn) useBaseBtn.classList.remove("hidden");
+          if (clearBaseBtn) clearBaseBtn.classList.remove("hidden");
+        } else {
+          baseLabel.textContent = "Not Set (auto-saves on discount)";
+          if (useBaseBtn) useBaseBtn.classList.add("hidden");
+          if (clearBaseBtn) clearBaseBtn.classList.add("hidden");
+        }
+      }
+
+      if (revInfo) {
+        if (calcReverseSummary) {
+          revInfo.textContent = calcReverseSummary;
+          revInfo.classList.remove("hidden");
+        } else {
+          revInfo.textContent = "";
+          revInfo.classList.add("hidden");
+        }
+      }
+
+      renderDiscountTable();
+    }
+
+    function computeCalc(a, b, op) {
+      const scale = 1e6;
+      const sa = Math.round(a * scale);
+      const sb = Math.round(b * scale);
+      if (op === "+") return (sa + sb) / scale;
+      if (op === "-") return (sa - sb) / scale;
+      if (op === "*") return a * b;
+      if (op === "/") return b === 0 ? NaN : a / b;
+      if (op === "%") return (a * b) / 100;
+      return b;
+    }
+
+    function formatCalcNumber(num) {
+      if (!Number.isFinite(num)) return "Error";
+      return String(Math.round(num * 100) / 100);
+    }
+
+    function applyDiscountPercentage(pct) {
+      if (!Number.isFinite(pct) || pct < 0 || pct > 100) {
+        showToast("Enter a valid percentage between 0 and 100");
+        return;
+      }
+      const displayedVal = parseFloat(calcCurrent);
+      const effectiveBase = calcBaseFee !== null ? calcBaseFee : displayedVal;
+      if (!Number.isFinite(effectiveBase) || effectiveBase <= 0) {
+        showToast("Enter the base fee first");
+        return;
+      }
+      pushCalcUndoSnapshot();
+      if (calcBaseFee === null && Number.isFinite(displayedVal) && displayedVal > 0) {
+        setStoredBaseFee(displayedVal, true);
+      }
+      const base = calcBaseFee !== null ? calcBaseFee : displayedVal;
+      const discountAmt = Math.round((base * pct) / 100 * 100) / 100;
+      const discounted = Math.round((base - discountAmt) * 100) / 100;
+      calcCurrent = formatCalcNumber(discounted);
+      calcPrev = null;
+      calcOp = null;
+      calcResetNext = true;
+      calcReverseSummary = `${pct}% off ₹${formatIndianNumber(base)} = Save ₹${formatIndianNumber(discountAmt)}`;
+      updateCalcUI();
+      showToast(`Applied ${pct}% off on ₹${formatIndianNumber(base)}`);
+    }
+
+    function calculateReverseDiscountFromTarget() {
+      const targetVal = parseFloat(calcCurrent);
+      if (calcBaseFee === null || !Number.isFinite(calcBaseFee) || calcBaseFee <= 0) {
+        showToast("Set Base Fee first (type fee & tap Set Base)");
+        return;
+      }
+      if (!Number.isFinite(targetVal) || targetVal < 0) {
+        showToast("Enter desired discounted fee on keypad first");
+        return;
+      }
+      pushCalcUndoSnapshot();
+      const diff = Math.round((calcBaseFee - targetVal) * 100) / 100;
+      const pct = Math.round(((diff / calcBaseFee) * 100) * 100) / 100;
+      const customInput = document.getElementById("calc-custom-pct-input");
+      if (customInput) customInput.value = String(pct);
+
+      if (diff >= 0) {
+        calcReverseSummary = `Target ₹${formatIndianNumber(targetVal)} = ${pct}% OFF (₹${formatIndianNumber(diff)} less)`;
+        showToast(`Discount needed: ${pct}% (₹${formatIndianNumber(diff)} off)`);
+      } else {
+        calcReverseSummary = `Target ₹${formatIndianNumber(targetVal)} is ${Math.abs(pct)}% ABOVE Base Fee`;
+        showToast(`Target is ₹${formatIndianNumber(Math.abs(diff))} higher than Base Fee`);
+      }
+      calcResetNext = true;
+      updateCalcUI();
+    }
+
+    function copyDiscountTableText() {
+      const base = getEffectiveTableBaseFee();
+      if (base === null) {
+        showToast("Enter a Base Fee first to copy the table");
+        return;
+      }
+      const lines = [
+        `Fee Discount Chart (Base Fee: ₹${formatIndianNumber(base)})`,
+        `Step: ${tableStep}% (10% to 30%)`,
+        `----------------------------------------`
+      ];
+      for (let pct = 10; pct <= 30; pct += tableStep) {
+        const discountAmt = Math.round((base * pct) / 100 * 100) / 100;
+        const netFee = Math.round((base - discountAmt) * 100) / 100;
+        lines.push(`${pct}% Off (-₹${formatIndianNumber(discountAmt)}) → ₹${formatIndianNumber(netFee)}`);
+      }
+      copyTextToClipboard(lines.join("\n"), "Copied 10%–30% fee table");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("calc-undo-btn").addEventListener("click", undoCalcAction);
+      document.getElementById("btn-copy-table").addEventListener("click", copyDiscountTableText);
+
+      document.getElementById("calc-set-base-btn").addEventListener("click", () => {
+        const val = parseFloat(calcCurrent);
+        if (!Number.isFinite(val) || val <= 0) {
+          showToast("Enter a valid positive amount first");
+          return;
+        }
+        pushCalcUndoSnapshot();
+        if (setStoredBaseFee(val, false)) {
+          calcReverseSummary = "";
+          calcResetNext = true;
+          updateCalcUI();
+        }
+      });
+
+      document.getElementById("calc-use-base-btn").addEventListener("click", () => {
+        if (calcBaseFee === null) return;
+        pushCalcUndoSnapshot();
+        calcCurrent = formatCalcNumber(calcBaseFee);
+        calcPrev = null;
+        calcOp = null;
+        calcResetNext = true;
+        calcReverseSummary = "";
+        updateCalcUI();
+      });
+
+      document.getElementById("calc-clear-base-btn").addEventListener("click", () => {
+        if (calcBaseFee === null) return;
+        pushCalcUndoSnapshot();
+        calcBaseFee = null;
+        calcReverseSummary = "";
+        persistCalcBaseFee();
+        updateCalcUI();
+        showToast("Cleared stored Base Fee");
+      });
+
+      document.querySelectorAll("[data-calc-disc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyDiscountPercentage(parseFloat(btn.dataset.calcDisc));
+        });
+      });
+
+      document.getElementById("calc-apply-custom-pct-btn").addEventListener("click", () => {
+        const inp = document.getElementById("calc-custom-pct-input");
+        applyDiscountPercentage(parseFloat(inp.value));
+      });
+
+      document.getElementById("calc-custom-pct-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyDiscountPercentage(parseFloat(e.target.value));
+        }
+      });
+
+      document.getElementById("calc-reverse-pct-btn").addEventListener("click", calculateReverseDiscountFromTarget);
+
+      document.querySelectorAll("[data-table-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const step = parseInt(btn.dataset.tableStep, 10);
+          if ([1, 2, 5].includes(step)) {
+            tableStep = step;
+            try { localStorage.setItem(TABLE_STEP_KEY, String(tableStep)); } catch (e) {}
+            renderDiscountTable();
+          }
+        });
+      });
+
+      document.getElementById("table-base-input").addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        if (Number.isFinite(val) && val > 0) {
+          calcBaseFee = Math.round(val * 100) / 100;
+          calcCurrent = formatCalcNumber(calcBaseFee);
+          calcPrev = null;
+          calcOp = null;
+          calcResetNext = true;
+          calcReverseSummary = "";
+          persistCalcBaseFee();
+          updateCalcUI();
+        } else if (e.target.value === "") {
+          calcBaseFee = null;
+          persistCalcBaseFee();
+          updateCalcUI();
+        }
+      });
+
+      document.getElementById("fee-table-body").addEventListener("click", (e) => {
+        const useBtn = e.target.closest("[data-load-net]");
+        if (!useBtn) return;
+        const net = parseFloat(useBtn.dataset.loadNet);
+        const pct = useBtn.dataset.loadPct;
+        if (!Number.isFinite(net)) return;
+        pushCalcUndoSnapshot();
+        const base = getEffectiveTableBaseFee();
+        if (base !== null && calcBaseFee === null) {
+          setStoredBaseFee(base, true);
+        }
+        calcCurrent = formatCalcNumber(net);
+        calcPrev = null;
+        calcOp = null;
+        calcResetNext = true;
+        calcReverseSummary = `${pct}% off ₹${formatIndianNumber(base || net)} = ₹${formatIndianNumber(net)}`;
+        updateCalcUI();
+        showToast(`Loaded ${pct}% discounted fee: ₹${formatIndianNumber(net)}`);
+      });
+
+      document.getElementById("calc-keypad").addEventListener("click", (e) => {
+        const numBtn = e.target.closest("[data-calc-num]");
+        if (numBtn) {
+          pushCalcUndoSnapshot();
+          const digit = numBtn.dataset.calcNum;
+          calcReverseSummary = "";
+          if (calcResetNext || calcCurrent === "Error") {
+            calcCurrent = digit === "." ? "0." : (digit === "00" ? "0" : digit);
+            calcResetNext = false;
+          } else if (digit === ".") {
+            if (!calcCurrent.includes(".")) calcCurrent += ".";
+          } else if (calcCurrent === "0") {
+            calcCurrent = digit === "00" ? "0" : digit;
+          } else {
+            calcCurrent += digit;
+          }
+          updateCalcUI();
+          return;
+        }
+
+        const opBtn = e.target.closest("[data-calc-op]");
+        if (opBtn) {
+          pushCalcUndoSnapshot();
+          const nextOp = opBtn.dataset.calcOp;
+          const val = parseFloat(calcCurrent);
+          calcReverseSummary = "";
+          if (calcPrev !== null && calcOp && !calcResetNext) {
+            const res = computeCalc(calcPrev, val, calcOp);
+            calcCurrent = formatCalcNumber(res);
+            calcPrev = Number.isFinite(res) ? res : null;
+          } else {
+            calcPrev = Number.isFinite(val) ? val : 0;
+          }
+          calcOp = nextOp;
+          calcResetNext = true;
+          updateCalcUI();
+          return;
+        }
+
+        const actBtn = e.target.closest("[data-calc-act]");
+        if (actBtn) {
+          const act = actBtn.dataset.calcAct;
+          if (act === "clear") {
+            pushCalcUndoSnapshot();
+            calcCurrent = "0";
+            calcPrev = null;
+            calcOp = null;
+            calcResetNext = false;
+            calcReverseSummary = "";
+          } else if (act === "back") {
+            pushCalcUndoSnapshot();
+            calcReverseSummary = "";
+            if (calcResetNext || calcCurrent === "Error") {
+              calcCurrent = "0";
+              calcResetNext = false;
+            } else {
+              calcCurrent = calcCurrent.length > 1 ? calcCurrent.slice(0, -1) : "0";
+            }
+          } else if (act === "equals") {
+            if (calcPrev !== null && calcOp) {
+              pushCalcUndoSnapshot();
+              const val = parseFloat(calcCurrent);
+              const res = computeCalc(calcPrev, val, calcOp);
+              calcCurrent = formatCalcNumber(res);
+              calcPrev = null;
+              calcOp = null;
+              calcResetNext = true;
+            }
+          }
+          updateCalcUI();
+        }
+      });
+
+      updateCalcUI();
+    });
+  </script>
+</body>
+</html>
