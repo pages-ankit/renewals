@@ -246,30 +246,53 @@
   
   <!-- Quick Fee & Discount Calculator Modal (+ Android Calculator Launcher) -->
   <div id="calc-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
-    <div class="w-full sm:max-w-sm bg-[#262626] border border-neutral-700 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 border-b border-neutral-800 flex items-center justify-between gap-2">
+    <div class="w-full sm:max-w-sm bg-[#262626] border border-neutral-700 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[94vh] flex flex-col">
+      <div class="px-4 py-3 border-b border-neutral-800 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
-          <h3 id="calc-modal-title" class="text-sm sm:text-base font-extrabold text-[#FFFDD0] truncate">Calculator</h3>
-          <p class="text-[11px] text-neutral-400 truncate">Quick math or launch Android Calculator</p>
+          <h3 id="calc-modal-title" class="text-sm sm:text-base font-extrabold text-[#FFFDD0] truncate">Fee &amp; Discount Calculator</h3>
+          <p class="text-[11px] text-neutral-400 truncate">Indian formatting, base fee lock &amp; reverse %</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-launch-android-calc" type="button" title="Open Android Calculator app" class="min-h-[38px] px-2.5 inline-flex items-center justify-center gap-1 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-bold transition active:scale-95">
+          <a id="btn-launch-android-calc" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_CALCULATOR;end" title="Open Android Calculator app" class="min-h-[38px] px-2.5 inline-flex items-center justify-center gap-1 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-bold transition active:scale-95">
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
             <span>Android App</span>
-          </button>
+          </a>
           <button id="calc-modal-close" type="button" aria-label="Close Calculator" class="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl bg-[#191919] text-neutral-400 hover:text-white border border-neutral-700">
             <span class="text-lg font-bold leading-none">&times;</span>
           </button>
         </div>
       </div>
 
-      <div class="p-3.5 space-y-2.5 bg-[#191919]">
+      <div class="p-3.5 space-y-2.5 bg-[#191919] overflow-y-auto">
+        <!-- Stored Base Fee Bar -->
+        <div class="bg-[#262626] border border-neutral-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">Stored Base Fee</span>
+            <span id="calc-base-fee-label" class="text-xs sm:text-sm font-extrabold font-mono text-amber-300 truncate block">Not Set</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="calc-undo-btn" type="button" title="Undo last calculator action" class="min-h-[32px] px-2.5 rounded-lg bg-neutral-800/70 hover:bg-neutral-700 text-neutral-400 disabled:opacity-40 border border-neutral-700 text-[11px] font-bold transition active:scale-95" disabled>
+              Undo
+            </button>
+            <button id="calc-set-base-btn" type="button" title="Store current display value as Base Fee" class="min-h-[32px] px-2.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/35 text-[11px] font-bold transition active:scale-95">
+              Set Base
+            </button>
+            <button id="calc-use-base-btn" type="button" title="Load Base Fee to display" class="hidden min-h-[32px] px-2 rounded-lg bg-[#191919] hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-[11px] font-semibold transition active:scale-95">
+              Load
+            </button>
+            <button id="calc-clear-base-btn" type="button" title="Clear stored Base Fee" class="hidden min-h-[32px] px-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-bold transition active:scale-95">
+              &times;
+            </button>
+          </div>
+        </div>
+
         <!-- Display -->
         <div class="bg-[#262626] border border-neutral-800 rounded-xl px-3.5 py-2.5 text-right space-y-1">
           <div id="calc-expr" class="text-xs font-mono text-neutral-400 min-h-[18px] truncate"></div>
           <div id="calc-display" class="text-2xl sm:text-3xl font-extrabold font-mono text-[#FFFDD0] tracking-tight overflow-x-auto no-scrollbar">0</div>
+          <div id="calc-reverse-info" class="hidden text-[11px] font-semibold text-emerald-300 pt-0.5 border-t border-neutral-800/80 truncate"></div>
         </div>
 
         <!-- Quick Discount % Helper Bar -->
@@ -281,32 +304,61 @@
           <button type="button" data-calc-disc="25" class="flex-1 min-h-[34px] rounded-lg bg-[#262626] hover:bg-neutral-700 text-emerald-300 border border-neutral-700 text-xs font-bold transition active:scale-95">-25%</button>
         </div>
 
+        <!-- Custom Percentage & Reverse Discount % Row -->
+        <div class="grid grid-cols-12 gap-1.5 items-center">
+          <div class="col-span-7 flex items-center gap-1 bg-[#262626] border border-neutral-700 rounded-xl px-2 py-1 min-h-[38px]">
+            <input
+              id="calc-custom-pct-input"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              placeholder="Custom %"
+              class="w-full bg-transparent text-xs font-bold text-white placeholder-neutral-500 focus:outline-none"
+            />
+            <button
+              id="calc-apply-custom-pct-btn"
+              type="button"
+              class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35 text-[11px] font-extrabold transition active:scale-95"
+            >
+              Apply %
+            </button>
+          </div>
+          <button
+            id="calc-reverse-pct-btn"
+            type="button"
+            title="Enter target discounted fee on keypad, then tap Find % to calculate discount % from Base Fee"
+            class="col-span-5 min-h-[38px] px-2 py-1 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-500/40 text-[11px] font-extrabold transition active:scale-95"
+          >
+            Find % Off
+          </button>
+        </div>
+
         <!-- Keypad -->
         <div id="calc-keypad" class="grid grid-cols-4 gap-1.5 select-none">
-          <button type="button" data-calc-act="clear" class="min-h-[46px] rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 text-sm font-extrabold transition active:scale-95">C</button>
-          <button type="button" data-calc-act="back" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-amber-300 border border-neutral-700 text-sm font-bold transition active:scale-95">&larr;</button>
-          <button type="button" data-calc-op="%" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-sm font-extrabold transition active:scale-95">%</button>
-          <button type="button" data-calc-op="/" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&divide;</button>
+          <button type="button" data-calc-act="clear" class="min-h-[44px] rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 text-sm font-extrabold transition active:scale-95">C</button>
+          <button type="button" data-calc-act="back" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-amber-300 border border-neutral-700 text-sm font-bold transition active:scale-95">&larr;</button>
+          <button type="button" data-calc-op="%" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-sm font-extrabold transition active:scale-95">%</button>
+          <button type="button" data-calc-op="/" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&divide;</button>
 
-          <button type="button" data-calc-num="7" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">7</button>
-          <button type="button" data-calc-num="8" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">8</button>
-          <button type="button" data-calc-num="9" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">9</button>
-          <button type="button" data-calc-op="*" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&times;</button>
+          <button type="button" data-calc-num="7" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">7</button>
+          <button type="button" data-calc-num="8" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">8</button>
+          <button type="button" data-calc-num="9" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">9</button>
+          <button type="button" data-calc-op="*" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&times;</button>
 
-          <button type="button" data-calc-num="4" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">4</button>
-          <button type="button" data-calc-num="5" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">5</button>
-          <button type="button" data-calc-num="6" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">6</button>
-          <button type="button" data-calc-op="-" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&minus;</button>
+          <button type="button" data-calc-num="4" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">4</button>
+          <button type="button" data-calc-num="5" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">5</button>
+          <button type="button" data-calc-num="6" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">6</button>
+          <button type="button" data-calc-op="-" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">&minus;</button>
 
-          <button type="button" data-calc-num="1" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">1</button>
-          <button type="button" data-calc-num="2" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">2</button>
-          <button type="button" data-calc-num="3" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">3</button>
-          <button type="button" data-calc-op="+" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">+</button>
+          <button type="button" data-calc-num="1" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">1</button>
+          <button type="button" data-calc-num="2" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">2</button>
+          <button type="button" data-calc-num="3" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">3</button>
+          <button type="button" data-calc-op="+" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-sky-300 border border-neutral-700 text-base font-extrabold transition active:scale-95">+</button>
 
-          <button type="button" data-calc-num="00" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-sm font-bold transition active:scale-95">00</button>
-          <button type="button" data-calc-num="0" class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">0</button>
-          <button type="button" data-calc-num="." class="min-h-[46px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-extrabold transition active:scale-95">.</button>
-          <button type="button" data-calc-act="equals" class="min-h-[46px] rounded-xl bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] text-base font-extrabold shadow-sm transition active:scale-95">=</button>
+          <button type="button" data-calc-num="00" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-sm font-bold transition active:scale-95">00</button>
+          <button type="button" data-calc-num="0" class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-bold transition active:scale-95">0</button>
+          <button type="button" data-calc-num="." class="min-h-[44px] rounded-xl bg-[#262626] hover:bg-neutral-700 text-white border border-neutral-800 text-base font-extrabold transition active:scale-95">.</button>
+          <button type="button" data-calc-act="equals" class="min-h-[44px] rounded-xl bg-[#FFFDD0] hover:bg-[#f6f3b4] text-[#1e1e1e] text-base font-extrabold shadow-sm transition active:scale-95">=</button>
         </div>
       </div>
     </div>
@@ -2814,25 +2866,154 @@
       });
 
       // Calculator & Android Calculator Intent Launcher Logic
+      const CALC_BASE_FEE_KEY = "nurture_mentees_26_27_calc_base_fee_v1";
       let calcCurrent = "0";
       let calcPrev = null;
       let calcOp = null;
       let calcResetNext = false;
+      let calcBaseFee = null;
+      let calcReverseSummary = "";
+      let calcHistory = [];
+
+      try {
+        const savedBase = parseFloat(localStorage.getItem(CALC_BASE_FEE_KEY) || "");
+        if (Number.isFinite(savedBase) && savedBase > 0) calcBaseFee = savedBase;
+      } catch (e) {}
+
+      function pushCalcUndoSnapshot() {
+        const customInput = document.getElementById("calc-custom-pct-input");
+        calcHistory.push({
+          current: calcCurrent,
+          prev: calcPrev,
+          op: calcOp,
+          resetNext: calcResetNext,
+          baseFee: calcBaseFee,
+          reverseSummary: calcReverseSummary,
+          customPctVal: customInput ? customInput.value : ""
+        });
+        if (calcHistory.length > 30) calcHistory.shift();
+      }
+
+      function undoCalcAction() {
+        if (!calcHistory.length) {
+          showToast("Nothing to undo");
+          return;
+        }
+        const snap = calcHistory.pop();
+        calcCurrent = snap.current;
+        calcPrev = snap.prev;
+        calcOp = snap.op;
+        calcResetNext = snap.resetNext;
+        calcBaseFee = snap.baseFee;
+        calcReverseSummary = snap.reverseSummary;
+        const customInput = document.getElementById("calc-custom-pct-input");
+        if (customInput) customInput.value = snap.customPctVal;
+        persistCalcBaseFee();
+        updateCalcUI();
+        showToast("Undid last calculator step");
+      }
+
+      function formatIndianNumberString(rawStr) {
+        if (!rawStr || rawStr === "Error" || rawStr === "NaN" || rawStr === "Infinity" || rawStr === "-Infinity") {
+          return rawStr || "0";
+        }
+        const isNeg = rawStr.startsWith("-");
+        const unsigned = isNeg ? rawStr.slice(1) : rawStr;
+        const parts = unsigned.split(".");
+        const intPart = parts[0] || "0";
+        const decPart = parts.length > 1 ? "." + parts[1] : "";
+
+        let formattedInt = intPart;
+        if (intPart.length > 3) {
+          const lastThree = intPart.slice(-3);
+          const rest = intPart.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+          formattedInt = `${rest},${lastThree}`;
+        }
+        return `${isNeg ? "-" : ""}${formattedInt}${decPart}`;
+      }
+
+      function formatIndianNumber(num) {
+        if (!Number.isFinite(num)) return "Error";
+        const rounded = Math.round(num * 100) / 100;
+        return formatIndianNumberString(String(rounded));
+      }
+
+      function persistCalcBaseFee() {
+        try {
+          if (calcBaseFee !== null && Number.isFinite(calcBaseFee)) {
+            localStorage.setItem(CALC_BASE_FEE_KEY, String(calcBaseFee));
+          } else {
+            localStorage.removeItem(CALC_BASE_FEE_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function setStoredBaseFee(val, silent = false) {
+        if (!Number.isFinite(val) || val <= 0) {
+          if (!silent) showToast("Enter a valid positive amount first");
+          return false;
+        }
+        calcBaseFee = Math.round(val * 100) / 100;
+        persistCalcBaseFee();
+        updateCalcUI();
+        if (!silent) showToast(`Base fee stored: ₹${formatIndianNumber(calcBaseFee)}`);
+        return true;
+      }
 
       function updateCalcUI() {
         const disp = document.getElementById("calc-display");
         const expr = document.getElementById("calc-expr");
-        if (disp) disp.textContent = calcCurrent;
+        const baseLabel = document.getElementById("calc-base-fee-label");
+        const useBaseBtn = document.getElementById("calc-use-base-btn");
+        const clearBaseBtn = document.getElementById("calc-clear-base-btn");
+        const undoBtn = document.getElementById("calc-undo-btn");
+        const revInfo = document.getElementById("calc-reverse-info");
+
+        if (undoBtn) {
+          const hasUndo = calcHistory.length > 0;
+          undoBtn.disabled = !hasUndo;
+          undoBtn.className = hasUndo
+            ? "min-h-[32px] px-2.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-500/35 text-[11px] font-bold transition active:scale-95"
+            : "min-h-[32px] px-2.5 rounded-lg bg-neutral-800/70 text-neutral-500 opacity-40 border border-neutral-700 text-[11px] font-bold transition";
+        }
+
+        if (disp) disp.textContent = formatIndianNumberString(calcCurrent);
         if (expr) {
           const opSymbol = calcOp === "*" ? "×" : calcOp === "/" ? "÷" : calcOp === "-" ? "−" : (calcOp || "");
-          expr.textContent = calcPrev !== null && calcOp ? `${calcPrev} ${opSymbol}` : "";
+          expr.textContent = calcPrev !== null && calcOp ? `${formatIndianNumber(calcPrev)} ${opSymbol}` : "";
+        }
+
+        if (baseLabel) {
+          if (calcBaseFee !== null && Number.isFinite(calcBaseFee)) {
+            baseLabel.textContent = `₹ ${formatIndianNumber(calcBaseFee)}`;
+            if (useBaseBtn) useBaseBtn.classList.remove("hidden");
+            if (clearBaseBtn) clearBaseBtn.classList.remove("hidden");
+          } else {
+            baseLabel.textContent = "Not Set (auto-saves on discount)";
+            if (useBaseBtn) useBaseBtn.classList.add("hidden");
+            if (clearBaseBtn) clearBaseBtn.classList.add("hidden");
+          }
+        }
+
+        if (revInfo) {
+          if (calcReverseSummary) {
+            revInfo.textContent = calcReverseSummary;
+            revInfo.classList.remove("hidden");
+          } else {
+            revInfo.textContent = "";
+            revInfo.classList.add("hidden");
+          }
         }
       }
 
       function computeCalc(a, b, op) {
-        if (op === "+") return a + b;
-        if (op === "-") return a - b;
-        if (op === "*") return a * b;
+        // Use integer-scaled arithmetic (1e6) to avoid binary floating-point drift
+        const scale = 1e6;
+        const sa = Math.round(a * scale);
+        const sb = Math.round(b * scale);
+        if (op === "+") return (sa + sb) / scale;
+        if (op === "-") return (sa - sb) / scale;
+        if (op === "*") return (a * b);
         if (op === "/") return b === 0 ? NaN : a / b;
         if (op === "%") return (a * b) / 100;
         return b;
@@ -2840,18 +3021,79 @@
 
       function formatCalcNumber(num) {
         if (!Number.isFinite(num)) return "Error";
-        return String(Math.round(num * 10000) / 10000);
+        return String(Math.round(num * 100) / 100);
       }
 
-      function launchAndroidCalculatorApp() {
-        const isAndroid = /Android/i.test(navigator.userAgent || "");
-        if (!isAndroid) {
-          showToast("Android Calculator intent works on Android phones — use built-in calculator below");
+      function applyDiscountPercentage(pct) {
+        if (!Number.isFinite(pct) || pct < 0 || pct > 100) {
+          showToast("Enter a valid percentage between 0 and 100");
           return;
         }
-        // Standard Android Calculator Category Intent URI
-        const intentUri = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_CALCULATOR;end";
-        window.location.href = intentUri;
+        const displayedVal = parseFloat(calcCurrent);
+        const effectiveBase = calcBaseFee !== null ? calcBaseFee : displayedVal;
+        if (!Number.isFinite(effectiveBase) || effectiveBase <= 0) {
+          showToast("Enter the base fee first");
+          return;
+        }
+        pushCalcUndoSnapshot();
+        if (calcBaseFee === null && Number.isFinite(displayedVal) && displayedVal > 0) {
+          setStoredBaseFee(displayedVal, true);
+        }
+        const base = calcBaseFee !== null ? calcBaseFee : displayedVal;
+        const discountAmt = Math.round((base * pct) / 100 * 100) / 100;
+        const discounted = Math.round((base - discountAmt) * 100) / 100;
+        calcCurrent = formatCalcNumber(discounted);
+        calcPrev = null;
+        calcOp = null;
+        calcResetNext = true;
+        calcReverseSummary = `${pct}% off ₹${formatIndianNumber(base)} = Save ₹${formatIndianNumber(discountAmt)}`;
+        updateCalcUI();
+        showToast(`Applied ${pct}% off on ₹${formatIndianNumber(base)}`);
+      }
+
+      function calculateReverseDiscountFromTarget() {
+        const targetVal = parseFloat(calcCurrent);
+        if (calcBaseFee === null || !Number.isFinite(calcBaseFee) || calcBaseFee <= 0) {
+          showToast("Set Base Fee first (type fee & tap Set Base)");
+          return;
+        }
+        if (!Number.isFinite(targetVal) || targetVal < 0) {
+          showToast("Enter desired discounted fee on keypad first");
+          return;
+        }
+        pushCalcUndoSnapshot();
+        const diff = Math.round((calcBaseFee - targetVal) * 100) / 100;
+        const pct = Math.round(((diff / calcBaseFee) * 100) * 100) / 100;
+        const customInput = document.getElementById("calc-custom-pct-input");
+        if (customInput) customInput.value = String(pct);
+
+        if (diff >= 0) {
+          calcReverseSummary = `Target ₹${formatIndianNumber(targetVal)} = ${pct}% OFF (₹${formatIndianNumber(diff)} less)`;
+          showToast(`Discount needed: ${pct}% (₹${formatIndianNumber(diff)} off)`);
+        } else {
+          calcReverseSummary = `Target ₹${formatIndianNumber(targetVal)} is ${Math.abs(pct)}% ABOVE Base Fee`;
+          showToast(`Target is ₹${formatIndianNumber(Math.abs(diff))} higher than Base Fee`);
+        }
+        calcResetNext = true;
+        updateCalcUI();
+      }
+
+      function launchAndroidCalculatorApp(e) {
+        const ua = navigator.userAgent || "";
+        const isAndroid = /Android/i.test(ua);
+        if (!isAndroid) {
+          if (e) e.preventDefault();
+          showToast("Android Calculator link works on Android phones — use built-in calculator below");
+          return;
+        }
+        // Let the native <a href="intent:..."> click fire first; if the browser ignores category intent, fall back to Samsung/Google Calculator package
+        setTimeout(() => {
+          if (document.visibilityState === "visible") {
+            const isSamsung = /Samsung|SM-/i.test(ua);
+            const fallbackPkg = isSamsung ? "com.sec.android.app.popupcalculator" : "com.google.android.calculator";
+            window.location.assign(`intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${fallbackPkg};end`);
+          }
+        }, 650);
       }
 
       function openCalcModal() {
@@ -2867,29 +3109,75 @@
       document.getElementById("fee-calc-btn").addEventListener("click", openCalcModal);
       document.getElementById("calc-modal-close").addEventListener("click", closeCalcModal);
       document.getElementById("btn-launch-android-calc").addEventListener("click", launchAndroidCalculatorApp);
+      document.getElementById("calc-undo-btn").addEventListener("click", undoCalcAction);
       document.getElementById("calc-modal").addEventListener("click", (e) => {
         if (e.target.id === "calc-modal") closeCalcModal();
+      });
+
+      document.getElementById("calc-set-base-btn").addEventListener("click", () => {
+        const val = parseFloat(calcCurrent);
+        if (!Number.isFinite(val) || val <= 0) {
+          showToast("Enter a valid positive amount first");
+          return;
+        }
+        pushCalcUndoSnapshot();
+        if (setStoredBaseFee(val, false)) {
+          calcReverseSummary = "";
+          calcResetNext = true;
+          updateCalcUI();
+        }
+      });
+
+      document.getElementById("calc-use-base-btn").addEventListener("click", () => {
+        if (calcBaseFee === null) return;
+        pushCalcUndoSnapshot();
+        calcCurrent = formatCalcNumber(calcBaseFee);
+        calcPrev = null;
+        calcOp = null;
+        calcResetNext = true;
+        calcReverseSummary = "";
+        updateCalcUI();
+      });
+
+      document.getElementById("calc-clear-base-btn").addEventListener("click", () => {
+        if (calcBaseFee === null) return;
+        pushCalcUndoSnapshot();
+        calcBaseFee = null;
+        calcReverseSummary = "";
+        persistCalcBaseFee();
+        updateCalcUI();
+        showToast("Cleared stored Base Fee");
       });
 
       document.querySelectorAll("[data-calc-disc]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const pct = parseFloat(btn.dataset.calcDisc);
-          const val = parseFloat(calcCurrent);
-          if (!Number.isFinite(val)) return;
-          const discounted = val * (1 - pct / 100);
-          calcCurrent = formatCalcNumber(discounted);
-          calcPrev = null;
-          calcOp = null;
-          calcResetNext = true;
-          updateCalcUI();
-          showToast(`Applied ${pct}% discount`);
+          applyDiscountPercentage(pct);
         });
       });
+
+      document.getElementById("calc-apply-custom-pct-btn").addEventListener("click", () => {
+        const inp = document.getElementById("calc-custom-pct-input");
+        const pct = parseFloat(inp.value);
+        applyDiscountPercentage(pct);
+      });
+
+      document.getElementById("calc-custom-pct-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const pct = parseFloat(e.target.value);
+          applyDiscountPercentage(pct);
+        }
+      });
+
+      document.getElementById("calc-reverse-pct-btn").addEventListener("click", calculateReverseDiscountFromTarget);
 
       document.getElementById("calc-keypad").addEventListener("click", (e) => {
         const numBtn = e.target.closest("[data-calc-num]");
         if (numBtn) {
+          pushCalcUndoSnapshot();
           const digit = numBtn.dataset.calcNum;
+          calcReverseSummary = "";
           if (calcResetNext || calcCurrent === "Error") {
             calcCurrent = digit === "." ? "0." : (digit === "00" ? "0" : digit);
             calcResetNext = false;
@@ -2906,8 +3194,10 @@
 
         const opBtn = e.target.closest("[data-calc-op]");
         if (opBtn) {
+          pushCalcUndoSnapshot();
           const nextOp = opBtn.dataset.calcOp;
           const val = parseFloat(calcCurrent);
+          calcReverseSummary = "";
           if (calcPrev !== null && calcOp && !calcResetNext) {
             const res = computeCalc(calcPrev, val, calcOp);
             calcCurrent = formatCalcNumber(res);
@@ -2925,11 +3215,15 @@
         if (actBtn) {
           const act = actBtn.dataset.calcAct;
           if (act === "clear") {
+            pushCalcUndoSnapshot();
             calcCurrent = "0";
             calcPrev = null;
             calcOp = null;
             calcResetNext = false;
+            calcReverseSummary = "";
           } else if (act === "back") {
+            pushCalcUndoSnapshot();
+            calcReverseSummary = "";
             if (calcResetNext || calcCurrent === "Error") {
               calcCurrent = "0";
               calcResetNext = false;
@@ -2938,6 +3232,7 @@
             }
           } else if (act === "equals") {
             if (calcPrev !== null && calcOp) {
+              pushCalcUndoSnapshot();
               const val = parseFloat(calcCurrent);
               const res = computeCalc(calcPrev, val, calcOp);
               calcCurrent = formatCalcNumber(res);
