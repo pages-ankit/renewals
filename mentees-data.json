@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-15T01:47:13.727Z",
+  "updatedAt": "2026-12-15T01:47:31.341Z",
   "notes": {
     "2460052636": "45% Kota Scholarship • WA Sent. Admission Done. • Called",
     "2460145602": "WA Sent. Postponing and expecting that fee will be reduced further. Same thing he repeated to me too when I called. Will come on Saturday, 12th Dec",
@@ -122,5 +122,5 @@
   },
   "lastContact": {},
   "nextFollowup": {},
-  "waTemplate": "Hello {name}, this is PAC Sir. How is your preparation going? Please share an update on your recent test performance and any doubts you need help with."
+  "waTemplate": "Hello {name}, this is PAC Sir. How is your preparation going? Please share an update on your recent test performance and anything you need help with."
 }
