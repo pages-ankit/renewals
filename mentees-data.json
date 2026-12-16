@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-16T13:12:06.385Z",
+  "updatedAt": "2026-12-16T13:12:18.750Z",
   "notes": {
     "2460052636": "45% Kota Scholarship • WA Sent. Admission Done. • Called",
     "2460145602": "WA Sent. Postponing and expecting that fee will be reduced further. Same thing he repeated to me too when I called. Will come on Saturday, 12th Dec",
@@ -60,7 +60,9 @@
     "2460282830_M1": "Father",
     "2460493302_M1": "Father"
   },
-  "noWa": {},
+  "noWa": {
+    "2460365645_9826923551": true
+  },
   "admissionDone": {
     "2460052636": true,
     "2460145602": true,
